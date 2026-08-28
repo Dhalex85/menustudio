@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuStudio — Admin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1.5' width='14' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='6.75' width='9.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='12' width='11.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body { background: var(--cream); }
+
+/* ── Login wall ──────────────────────────────────────────── */
+#login-wall {
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center;
+  background: var(--cream2);
+}
+.login-card {
+  background: var(--cream); border: 0.5px solid var(--border);
+  border-radius: 20px; padding: 44px 40px;
+  box-shadow: var(--shadow-lg); width: 100%; max-width: 380px;
+  text-align: center;
+}
+.login-logo {
+  width: 44px; height: 44px; background: var(--ink);
+  border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 20px;
+}
+.login-logo svg { fill: var(--cream); }
+.login-title { font-family: var(--font-display); font-size: 24px; margin-bottom: 6px; }
+.login-sub { font-size: 13px; color: var(--ink3); margin-bottom: 24px; }
+.admin-warning {
+  font-size: 11px; color: var(--ink4); margin-top: 14px;
+  display: flex; align-items: center; gap: 6px; justify-content: center;
+}
+
+/* ── Shell ───────────────────────────────────────────────── */
+#admin-shell { display: none; }
+.shell { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Topbar ──────────────────────────────────────────────── */
+.topbar { padding: 14px 0; border-bottom: 0.5px solid var(--border); margin-bottom: 28px; }
+.topbar-brand { font-family: var(--font-display); font-size: 22px; color: var(--ink); gap: 8px; }
+.topbar-brand span { color: var(--forest); }
+.admin-badge {
+  font-size: 9px; padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--cream);
+  font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+}
+
+/* ── Stats ───────────────────────────────────────────────── */
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 24px; }
+.stat-card { padding: 20px 24px; }
+.stat-trend { font-size: 11px; color: var(--forest); margin-top: 4px; font-weight: 500; }
+.stat-trend.down { color: var(--red); }
+
+/* ── MRR Projection ──────────────────────────────────────── */
+.mrr-section {
+  background: var(--cream); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.mrr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+.mrr-box {
+  text-align: center; padding: 20px 16px;
+  background: var(--cream2); border: 0.5px solid var(--border2);
+  border-radius: var(--r-md);
+}
+.mrr-box.highlight { background: var(--forest3); border-color: var(--forest4); }
+.mrr-value { font-family: var(--font-display); font-size: 26px; color: var(--ink); margin-bottom: 2px; }
+.mrr-label { font-size: 11px; color: var(--ink4); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ── Tabla de clientes ───────────────────────────────────── */
+.clients-section { margin-bottom: 24px; }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+}
+.section-title { font-family: var(--font-display); font-size: 20px; }
+
+.table-wrap { border-radius: var(--r-lg); overflow: auto; box-shadow: var(--shadow); }
+table { min-width: 600px; }
+th { background: var(--cream2); }
+td { vertical-align: middle; }
+.plan-dot {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 500;
+}
+.plan-dot::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.plan-dot.free   { color: var(--ink3); }
+.plan-dot.free::before   { background: var(--ink5); }
+.plan-dot.pro    { color: var(--forest); }
+.plan-dot.pro::before    { background: var(--forest2); }
+
+.row-actions { display: flex; gap: 6px; }
+.action-btn {
+  padding: 5px 10px; border-radius: var(--r-sm);
+  font-size: 11px; font-weight: 500; cursor: pointer;
+  border: 0.5px solid var(--border2); background: transparent;
+  color: var(--ink3); font-family: var(--font-body);
+  transition: all var(--t-fast);
+}
+.action-btn:hover { background: var(--cream2); color: var(--ink); border-color: var(--border3); }
+.action-btn.upgrade { color: var(--forest); border-color: var(--forest4); }
+.action-btn.upgrade:hover { background: var(--forest3); }
+
+/* ── Empty state tabla ───────────────────────────────────── */
+.table-empty { text-align: center; padding: 48px; color: var(--ink4); }
+.table-empty-icon { font-size: 32px; margin-bottom: 10px; opacity: .5; }
+
+/* ── Loader overlay ──────────────────────────────────────── */
+.data-loader {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ink4); padding: 24px;
+}
+</style>
+</head>
+<body>
+
+<!-- Login wall -->
+<div id="login-wall">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg width="20" height="20" viewBox="0 0 16 16"><rect x="1" y="1.5" width="14" height="2.5" rx="1.2"/><rect x="1" y="6.75" width="9.5" height="2.5" rx="1.2"/><rect x="1" y="12" width="11.5" height="2.5" rx="1.2"/></svg>
+    </div>
+    <div class="login-title">MenuStudio Admin</div>
+    <div class="login-sub">Solo el administrador autorizado puede acceder</div>
+    <div id="login-err" class="alert error" style="display:none;"></div>
+    <div class="field">
+      <input type="email" id="a-email" placeholder="Email del administrador" autocomplete="email">
+    </div>
+    <div class="field">
+      <input type="password" id="a-pass" placeholder="Contraseña" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter')adminLogin()">
+    </div>
+    <button class="btn btn-primary btn-full" id="login-btn" onclick="adminLogin()">
+      Entrar al panel
+    </button>
+    <div class="admin-warning">🔒 Acceso restringido</div>
+  </div>
+</div>
+
+<!-- Admin shell -->
+<div id="admin-shell">
+  <div class="shell">
+
+    <!-- Topbar -->
+    <header class="topbar flex-between">
+      <div class="topbar-brand flex gap-8">
+        Menu<span>Studio</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span id="admin-user" style="font-size:12px;color:var(--ink4);"></span>
+        <button class="btn btn-ghost btn-sm" onclick="adminLogout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs" style="margin-bottom:28px;">
+      <button class="tab active" onclick="showPanel('overview',this)">📊 Visión general</button>
+      <button class="tab"        onclick="showPanel('clients',this)">👥 Clientes</button>
+      <button class="tab"        onclick="showPanel('revenue',this)">💰 Ingresos</button>
+    </div>
+
+    <!-- ═══ PANEL OVERVIEW ═══ -->
+    <div class="panel active" id="panel-overview">
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-icon">🏪</div>
+          <div class="stat-value" id="a-clients">—</div>
+          <div class="stat-label">Clientes totales</div>
+          <div class="stat-trend" id="a-clients-trend"></div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value" id="a-mrr">—</div>
+          <div class="stat-label">MRR actual</div>
+          <div class="stat-trend" id="a-mrr-trend"></div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-value" id="a-menus">—</div>
+          <div class="stat-label">Menús publicados</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon">👀</div>
+          <div class="stat-value" id="a-visits">—</div>
+          <div class="stat-label">Visitas totales</div>
+        </div>
+      </div>
+
+      <!-- Plan breakdown -->
+      <div class="card" style="max-width:520px;margin-bottom:24px;">
+        <div class="card-title">Distribución de planes</div>
+        <div id="plan-breakdown" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL CLIENTES ═══ -->
+    <div class="panel" id="panel-clients">
+      <div class="clients-section">
+        <div class="section-header">
+          <div class="section-title">Clientes</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="search" id="client-search" placeholder="Buscar restaurante…"
+                   style="width:220px;padding:8px 12px;font-size:13px;"
+                   oninput="filterClients(this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Restaurante</th>
+                <th>Plan</th>
+                <th>MRR</th>
+                <th>Estado</th>
+                <th>Registro</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody">
+              <tr><td colspan="6"><div class="data-loader"><div class="spinner spinner-sm"></div>Cargando clientes…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANEL INGRESOS ═══ -->
+    <div class="panel" id="panel-revenue">
+      <div class="mrr-section">
+        <div class="card-title">MRR actual (calculado de Supabase)</div>
+        <div style="font-family:var(--font-display);font-size:42px;line-height:1;margin:8px 0 4px;" id="rev-mrr">$0</div>
+        <div style="font-size:13px;color:var(--ink3);" id="rev-sub">0 clientes de pago</div>
+      </div>
+
+      <div class="mrr-section">
+        <div class="card-title">Proyección MRR por número de clientes</div>
+        <div class="mrr-grid" id="mrr-proj">
+          <!-- generado por JS -->
+        </div>
+      </div>
+
+      <div class="card" style="max-width:480px;">
+        <div class="card-title">Desglose por plan</div>
+        <div id="rev-breakdown" style="display:flex;flex-direction:column;gap:12px;margin-top:4px;"></div>
+      </div>
+    </div>
+
+  </div><!-- /shell -->
+</div><!-- /admin-shell -->
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script>
+'use strict';
+
+// ── Config ────────────────────────────────────────────────
+const ADMIN_EMAIL = 'tu-email@admin.com'; // ← Cambia por tu email real
+const PRICES = { free: 0, pro: 99 };
+
+let allClients = [];
+
+// ── Paneles ───────────────────────────────────────────────
+function showPanel(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+// ── Auth ──────────────────────────────────────────────────
+async function adminLogin() {
+  const email = document.getElementById('a-email').value.trim();
+  const pass  = document.getElementById('a-pass').value;
+  const errEl = document.getElementById('login-err');
+  const btn   = document.getElementById('login-btn');
+
+  errEl.style.display = 'none';
+
+  if (!isSupabaseConfigured()) {
+    errEl.style.display = 'flex';
+    errEl.textContent = '⚠️ Supabase no configurado. Edita js/supabase.js';
+    return;
+  }
+
+  btn.classList.add('loading'); btn.disabled = true;
+  const { data, error } = await authSignIn(email, pass);
+  btn.classList.remove('loading'); btn.disabled = false;
+
+  if (error) {
+    errEl.style.display = 'flex';
+    errEl.innerHTML = '<span>⚠️</span><span>' +
+      (error.message === 'Invalid login credentials' ? 'Credenciales incorrectas' : error.message) + '</span>';
+    return;
+  }
+
+  if (data.user.email !== ADMIN_EMAIL) {
+    await authSignOut();
+    errEl.style.display = 'flex';
+    errEl.innerHTML = '<span>🚫</span><span>No tienes permisos de administrador</span>';
+    return;
+  }
+
+  enterAdmin(data.user);
+}
+
+function enterAdmin(user) {
+  document.getElementById('login-wall').style.display = 'none';
+  document.getElementById('admin-shell').style.display = 'block';
+  const nameEl = document.getElementById('admin-user');
+  if (nameEl) nameEl.textContent = user.email;
+  loadAdminData();
+}
+
+async function adminLogout() {
+  await authSignOut();
+  document.getElementById('login-wall').style.display = 'flex';
+  document.getElementById('admin-shell').style.display = 'none';
+  document.getElementById('a-pass').value = '';
+}
+
+// ── Cargar datos ──────────────────────────────────────────
+async function loadAdminData() {
+  await Promise.all([loadStats(), loadClients()]);
+  buildRevenue();
+}
+
+async function loadStats() {
+  if (!isSupabaseConfigured()) {
+    // Demo fallback
+    setT('a-clients', '3'); setT('a-mrr', '$997'); setT('a-menus', '2'); setT('a-visits', '148');
+    buildPlanBreakdown([{ plan:'free',count:2 },{ plan:'pro',count:1 }]);
+    return;
+  }
+
+  const stats = await getAdminStats();
+  setT('a-clients', stats.clients);
+  setT('a-menus',   stats.menus);
+  setT('a-visits',  fmtNum(stats.visits));
+  setT('a-mrr',     '$' + stats.mrr.toLocaleString('es-MX'));
+
+  // Plan breakdown
+  const { data: profiles } = await supabase.from('profiles').select('plan');
+  const counts = (profiles || []).reduce((acc, p) => { acc[p.plan || 'free'] = (acc[p.plan || 'free'] || 0) + 1; return acc; }, {});
+  buildPlanBreakdown([
+    { plan:'free', count: counts.free || 0 },
+    { plan:'pro',  count: counts.pro  || 0 },
+  ]);
+}
+
+function buildPlanBreakdown(plans) {
+  const total = plans.reduce((a, p) => a + p.count, 0) || 1;
+  const labels = { free:'Gratis', pro:'Pro' };
+  const colors = { free: 'var(--ink4)', pro: 'var(--forest2)' };
+
+  document.getElementById('plan-breakdown').innerHTML = plans.map(({ plan, count }) => `
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;">
+        <span style="font-weight:500;">${labels[plan]}</span>
+        <span style="color:var(--ink3);">${count} cliente${count !== 1 ? 's' : ''}</span>
+      </div>
+      <div style="height:6px;background:var(--cream3);border-radius:3px;overflow:hidden;">
+        <div style="height:100%;width:${Math.round(count/total*100)}%;background:${colors[plan]};border-radius:3px;transition:width .6s;"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function loadClients() {
+  if (!isSupabaseConfigured()) {
+    allClients = [
+      { id:1, name:'Restaurante San Francisco', slug:'san-francisco', is_published:true, created_at:new Date().toISOString(), profiles:{ plan:'pro',  full_name:'Dhalex' } },
+      { id:2, name:'Tacos El Güero',            slug:'tacos-el-guero', is_published:true, created_at:new Date().toISOString(), profiles:{ plan:'pro',  full_name:'Roberto G' } },
+      { id:3, name:'Café La Paloma',            slug:'cafe-la-paloma', is_published:false, created_at:new Date().toISOString(), profiles:{ plan:'free', full_name:'Ana M' } },
+    ];
+    renderClients(allClients);
+    return;
+  }
+  allClients = await getAllClients();
+  renderClients(allClients);
+}
+
+function renderClients(clients) {
+  const tbody = document.getElementById('clients-tbody');
+  if (!clients.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="table-empty"><div class="table-empty-icon">🏪</div>No hay clientes aún</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = clients.map(r => {
+    const plan = r.profiles?.plan || 'free';
+    const mrr  = PRICES[plan];
+    const date = new Date(r.created_at).toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' });
+    return `
+      <tr>
+        <td>
+          <div style="font-weight:500;font-size:14px;">${r.name}</div>
+          <div style="font-size:11px;color:var(--ink4);">menustudio.mx/${r.slug}</div>
+        </td>
+        <td><span class="plan-dot ${plan}">${plan === 'free' ? 'Gratis' : 'Pro'}</span></td>
+        <td style="font-weight:500;color:var(--ink2);">${mrr ? '$' + mrr + '/mes' : '—'}</td>
+        <td>${r.is_published
+          ? '<span class="pill pill-green"><span class="pill-dot"></span>Publicado</span>'
+          : '<span class="pill pill-neutral"><span class="pill-dot"></span>Borrador</span>'}</td>
+        <td style="font-size:12px;color:var(--ink3);">${date}</td>
+        <td>
+          <div class="row-actions">
+            <button class="action-btn" onclick="viewMenu('${r.slug}')">Ver menú</button>
+            ${plan !== 'pro'
+              ? `<button class="action-btn upgrade" onclick="upgradeClient('${r.id}','${r.name}')">↑ Pro</button>`
+              : ''}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function filterClients(q) {
+  const filtered = q
+    ? allClients.filter(r => r.name.toLowerCase().includes(q.toLowerCase()) || r.slug.includes(q.toLowerCase()))
+    : allClients;
+  renderClients(filtered);
+}
+
+function viewMenu(slug) {
+  window.open('menu.html?slug=' + slug, '_blank');
+}
+
+async function upgradeClient(userId, name) {
+  if (!confirm(`¿Activar plan Pro para "${name}"?`)) return;
+  if (!isSupabaseConfigured()) { showToast('Supabase no configurado', 'error'); return; }
+  const result = await setClientPlan(userId, 'pro');
+  if (result.error) { showToast('Error: ' + result.error, 'error'); return; }
+  showToast(`Plan Pro activado para "${name}" ✓`, 'success');
+  loadClients();
+  loadStats();
+}
+
+// ── Revenue ───────────────────────────────────────────────
+function buildRevenue() {
+  const mrr   = allClients.reduce((acc, r) => acc + (PRICES[r.profiles?.plan || 'free'] || 0), 0);
+  const paidN = allClients.filter(r => r.profiles?.plan === 'pro').length;
+  setT('rev-mrr', '$' + mrr.toLocaleString('es-MX'));
+  setT('rev-sub', paidN + ' cliente' + (paidN !== 1 ? 's' : '') + ' Pro');
+
+  const projPoints = [10, 25, 50, 100, 200, 500];
+  document.getElementById('mrr-proj').innerHTML = projPoints.map(n => `
+    <div class="mrr-box${n === 50 ? ' highlight' : ''}">
+      <div class="mrr-value">$${(99 * n).toLocaleString('es-MX')}</div>
+      <div class="mrr-label">${n} clientes Pro</div>
+    </div>
+  `).join('');
+
+  const plans = [
+    { key:'pro',  label:'Pro',    price:99, color:'var(--forest)' },
+    { key:'free', label:'Gratis', price:0,  color:'var(--ink4)' },
+  ];
+  const counts = allClients.reduce((acc, r) => {
+    const p = r.profiles?.plan || 'free';
+    acc[p] = (acc[p] || 0) + 1;
+    return acc;
+  }, {});
+
+  document.getElementById('rev-breakdown').innerHTML = plans.map(p => {
+    const n   = counts[p.key] || 0;
+    const sub = n * p.price;
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:0.5px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:${p.color};flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:14px;font-weight:500;">${p.label}</div>
+            <div style="font-size:11px;color:var(--ink4);">${n} cliente${n!==1?'s':''} × $${p.price.toLocaleString('es-MX')}</div>
+          </div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:20px;color:var(--ink);">
+          $${sub.toLocaleString('es-MX')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildPlanBreakdown(plans) {
+  const total = plans.reduce((a, p) => a + p.count, 0) || 1;
+  const labels = { free:'Gratis', pro:'Pro' };
+  const colors = { free: 'var(--ink4)', pro: 'var(--forest2)' };
+  document.getElementById('plan-breakdown').innerHTML = plans.map(({ plan, count }) => `
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;">
+        <span style="font-weight:500;">${labels[plan] || plan}</span>
+        <span style="color:var(--ink3);">${count} cliente${count !== 1 ? 's' : ''}</span>
+      </div>
+      <div style="height:6px;background:var(--cream3);border-radius:3px;overflow:hidden;">
+        <div style="height:100%;width:${Math.round(count/total*100)}%;background:${colors[plan] || 'var(--ink4)'};border-radius:3px;transition:width .6s;"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Helpers ───────────────────────────────────────────────
+function setT(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+function fmtNum(n) { return n >= 1000 ? (n/1000).toFixed(1) + 'k' : String(n); }
+
+// ── Auto-login si hay sesión ──────────────────────────────
+(async function () {
+  if (!isSupabaseConfigured()) return;
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user && user.email === ADMIN_EMAIL) enterAdmin(user);
+})();
+</script>
+</body>
+</html>

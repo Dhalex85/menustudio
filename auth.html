@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuStudio — Acceder</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1.5' width='14' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='6.75' width='9.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='12' width='11.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── Layout ──────────────────────────────────────────────── */
+body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: var(--cream2);
+}
+
+/* ── Panel visual ────────────────────────────────────────── */
+.side-visual {
+  background: var(--ink);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: space-between; padding: 48px;
+}
+.side-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 20%, rgba(28,74,46,.38) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(201,168,76,.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.side-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(242,237,228,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,237,228,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.visual-top { position: relative; z-index: 1; }
+
+.visual-brand {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 64px; text-decoration: none;
+}
+.visual-mark {
+  width: 32px; height: 32px;
+  background: rgba(247,244,238,.1);
+  border-radius: 8px; border: 0.5px solid rgba(247,244,238,.15);
+  display: flex; align-items: center; justify-content: center;
+}
+.visual-mark svg { width: 15px; height: 15px; fill: var(--cream); }
+.visual-name { font-family: var(--font-display); font-size: 18px; color: var(--cream); }
+.visual-name span { color: #7EC896; }
+
+.visual-headline {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 400; line-height: 1.12;
+  letter-spacing: -.02em; color: var(--cream);
+  margin-bottom: 18px;
+}
+.visual-headline em { font-style: italic; color: #7EC896; }
+.visual-sub {
+  font-size: 14px; color: rgba(247,244,238,.5);
+  line-height: 1.7; font-weight: 300; max-width: 340px;
+}
+
+.visual-preview { position: relative; z-index: 1; }
+
+/* Mini teléfono decorativo */
+.mini-phone {
+  width: 176px; border-radius: 20px; background: #111;
+  border: 0.5px solid rgba(255,255,255,.08); overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5); margin-bottom: 20px;
+}
+.mp-head {
+  padding: 16px 12px 12px; text-align: center;
+  border-bottom: 0.5px solid rgba(255,255,255,.06);
+  background: linear-gradient(180deg, rgba(201,168,76,.1) 0%, transparent 100%);
+}
+.mp-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #C9A84C; margin: 0 auto 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 13px; color: #fff;
+}
+.mp-name { font-family: var(--font-display); font-size: 13px; color: rgba(242,237,228,.9); margin-bottom: 1px; }
+.mp-tag  { font-size: 8px; color: rgba(242,237,228,.35); }
+.mp-body { padding: 10px 12px 14px; }
+.mp-sec  { font-size: 7px; letter-spacing: .12em; text-transform: uppercase; color: #C9A84C; margin-bottom: 6px; }
+.mp-item {
+  display: flex; justify-content: space-between;
+  padding: 4px 0; border-bottom: 0.5px solid rgba(255,255,255,.05);
+}
+.mp-item:last-child { border: none; }
+.mp-item-name  { font-family: var(--font-display); font-size: 10px; color: rgba(242,237,228,.85); }
+.mp-item-price { font-size: 10px; color: #C9A84C; }
+
+/* Testimonial */
+.visual-testimonial {
+  background: rgba(247,244,238,.05);
+  border: 0.5px solid rgba(247,244,238,.08);
+  border-radius: 14px; padding: 18px;
+}
+.vt-stars { display: flex; gap: 3px; margin-bottom: 10px; }
+.vt-star {
+  width: 10px; height: 10px; background: #C9A84C;
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.vt-text   { font-family: var(--font-display); font-size: 13px; font-style: italic; color: rgba(247,244,238,.75); line-height: 1.6; margin-bottom: 12px; }
+.vt-author { font-size: 11px; color: rgba(247,244,238,.4); }
+.vt-author strong { color: rgba(247,244,238,.65); font-weight: 500; }
+
+/* ── Panel formulario ────────────────────────────────────── */
+.side-form {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 48px 40px; overflow-y: auto;
+}
+.form-wrap { width: 100%; max-width: 400px; }
+
+/* Vistas */
+.view { display: none; }
+.view.active {
+  display: block;
+  animation: slideIn .25s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes slideIn { from { opacity:0; transform:translateX(10px); } to { opacity:1; transform:translateX(0); } }
+
+/* Cabeceras */
+.form-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--forest); margin-bottom: 8px;
+}
+.form-title {
+  font-family: var(--font-display); font-size: 30px;
+  font-weight: 400; color: var(--ink);
+  line-height: 1.1; letter-spacing: -.02em; margin-bottom: 8px;
+}
+.form-title em { font-style: italic; }
+.form-sub {
+  font-size: 14px; color: var(--ink3); font-weight: 300;
+  line-height: 1.5; margin-bottom: 28px;
+}
+
+/* Google btn */
+.btn-google {
+  width: 100%; padding: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--cream); border: 0.5px solid var(--border2);
+  border-radius: var(--r-pill); font-size: 14px; font-weight: 500;
+  color: var(--ink2); cursor: pointer; font-family: var(--font-body);
+  transition: all var(--t-base); margin-bottom: 18px;
+}
+.btn-google:hover { background: var(--cream2); }
+.btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Divider */
+.or-divider {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.or-line { flex: 1; height: 0.5px; background: var(--border); }
+.or-text  { font-size: 12px; color: var(--ink4); white-space: nowrap; }
+
+/* Campos */
+.field { margin-bottom: 14px; }
+.field-label { font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; display: block; }
+.field-wrap  { position: relative; }
+.field-input {
+  width: 100%; padding: 12px 14px; font-size: 14px;
+  font-family: var(--font-body); border: 0.5px solid var(--border2);
+  border-radius: 12px; background: var(--cream); color: var(--ink);
+  outline: none; transition: all var(--t-base); -webkit-appearance: none;
+}
+.field-input:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(28,74,46,.08); }
+.field-input.error { border-color: var(--red); }
+.field-input.error:focus { box-shadow: 0 0 0 3px var(--red2); }
+.field-input.has-icon { padding-right: 48px; }
+
+.toggle-pass {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--ink4);
+  padding: 4px; display: flex; align-items: center;
+  transition: color var(--t-fast);
+}
+.toggle-pass:hover { color: var(--ink2); }
+.toggle-pass svg { width: 16px; height: 16px; }
+
+.field-error {
+  font-size: 12px; color: var(--red); margin-top: 5px;
+  display: none; align-items: center; gap: 4px;
+}
+.field-error.show { display: flex; }
+
+/* Strength bar */
+.pwd-strength { margin-top: 8px; display: none; }
+.pwd-strength.show { display: block; }
+.strength-track { height: 3px; border-radius: 2px; background: var(--cream3); overflow: hidden; margin-bottom: 5px; }
+.strength-fill  { height: 100%; border-radius: 2px; transition: width .3s, background .3s; width: 0; }
+.strength-lbl   { font-size: 11px; font-weight: 500; }
+
+/* Botón submit */
+.btn-submit {
+  width: 100%; padding: 14px; background: var(--ink); color: var(--cream);
+  border: none; border-radius: var(--r-pill); font-size: 15px; font-weight: 500;
+  font-family: var(--font-body); cursor: pointer; transition: opacity var(--t-base);
+  margin-top: 6px; position: relative; overflow: hidden;
+}
+.btn-submit:hover { opacity: .85; }
+.btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+.btn-submit.loading .btn-text { opacity: 0; }
+.btn-loader {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center; opacity: 0;
+}
+.btn-submit.loading .btn-loader { opacity: 1; }
+.btn-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(247,244,238,.3);
+  border-top-color: var(--cream); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Alerta inline */
+.auth-alert {
+  padding: 12px 14px; border-radius: 10px;
+  font-size: 13px; line-height: 1.5;
+  margin-bottom: 16px; display: none;
+  align-items: flex-start; gap: 8px;
+}
+.auth-alert.show { display: flex; }
+.auth-alert.error   { background: var(--red2); color: var(--red); border: 0.5px solid rgba(176,58,46,.2); }
+.auth-alert.success { background: var(--forest3); color: var(--forest); border: 0.5px solid rgba(28,74,46,.2); }
+
+/* Forgot link */
+.forgot-row { display: flex; justify-content: flex-end; margin: -6px 0 14px; }
+
+/* Footer */
+.form-footer { text-align: center; margin-top: 18px; font-size: 13px; color: var(--ink3); }
+.form-link {
+  color: var(--forest); font-weight: 500; cursor: pointer;
+  text-decoration: none; background: none; border: none;
+  font-family: var(--font-body); font-size: 13px; padding: 0;
+  transition: color var(--t-fast);
+}
+.form-link:hover { color: var(--forest2); }
+
+/* Success */
+.success-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--forest3); display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px; border: 0.5px solid rgba(28,74,46,.2);
+}
+.success-icon svg { width: 28px; height: 28px; stroke: var(--forest); fill: none; stroke-width: 2; }
+
+.terms-note {
+  font-size: 12px; color: var(--ink4); text-align: center;
+  line-height: 1.5; margin-top: 16px; font-weight: 300;
+}
+.terms-note a { color: var(--ink3); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Bienvenida post-login */
+.welcome-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; background: var(--forest3);
+  border: 0.5px solid var(--forest4); border-radius: var(--r-pill);
+  font-size: 12px; color: var(--forest); font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* Brand en mobile */
+.mobile-brand { display: none; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { grid-template-columns: 1fr; }
+  .side-visual { display: none; }
+  .side-form { padding: 40px 24px; justify-content: flex-start; padding-top: 56px; }
+  .mobile-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 36px; text-decoration: none; }
+}
+@media (min-width: 769px) { .mobile-brand { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Panel izquierdo: visual -->
+<div class="side-visual">
+  <div class="visual-top">
+    <a class="visual-brand" href="index.html">
+      <div class="visual-mark">
+        <svg viewBox="0 0 16 16"><rect x="1" y="1.5" width="14" height="2.5" rx="1.2"/><rect x="1" y="6.75" width="9.5" height="2.5" rx="1.2"/><rect x="1" y="12" width="11.5" height="2.5" rx="1.2"/></svg>
+      </div>
+      <div class="visual-name">Menu<span>Studio</span></div>
+    </a>
+    <h2 class="visual-headline">Tu restaurante merece un menú que <em>enamora</em></h2>
+    <p class="visual-sub">Únete a más de 120 restaurantes en México que ya tienen su menú digital profesional. Listo en 5 minutos, sin conocimientos técnicos.</p>
+  </div>
+  <div class="visual-preview">
+    <div class="mini-phone">
+      <div class="mp-head">
+        <div class="mp-logo">SF</div>
+        <div class="mp-name">Rest. San Francisco</div>
+        <div class="mp-tag">Cocina tradicional mexicana</div>
+      </div>
+      <div class="mp-body">
+        <div class="mp-sec">Platos fuertes</div>
+        <div class="mp-item"><span class="mp-item-name">Mole poblano</span><span class="mp-item-price">$185</span></div>
+        <div class="mp-item"><span class="mp-item-name">Enchiladas verdes</span><span class="mp-item-price">$155</span></div>
+        <div class="mp-item"><span class="mp-item-name">Chiles en nogada</span><span class="mp-item-price">$210</span></div>
+        <div class="mp-item"><span class="mp-item-name">Camarones al mojo</span><span class="mp-item-price">$230</span></div>
+      </div>
+    </div>
+    <div class="visual-testimonial">
+      <div class="vt-stars">
+        <div class="vt-star"></div><div class="vt-star"></div><div class="vt-star"></div>
+        <div class="vt-star"></div><div class="vt-star"></div>
+      </div>
+      <div class="vt-text">"Lo puse un martes y el fin de semana ya tenía clientes que llegaron porque vieron el menú en Instagram."</div>
+      <div class="vt-author"><strong>Roberto García</strong> · Tacos El Güero, CDMX</div>
+    </div>
+  </div>
+</div>
+
+<!-- Panel derecho: formulario -->
+<div class="side-form">
+
+  <!-- Brand en mobile -->
+  <a class="mobile-brand" href="index.html">
+    <div style="width:28px;height:28px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--cream)"><rect x="1" y="1.5" width="14" height="2.5" rx="1.2"/><rect x="1" y="6.75" width="9.5" height="2.5" rx="1.2"/><rect x="1" y="12" width="11.5" height="2.5" rx="1.2"/></svg>
+    </div>
+    <span style="font-family:var(--font-display);font-size:17px;color:var(--ink);">Menu<span style="color:var(--forest);">Studio</span></span>
+  </a>
+
+  <div class="form-wrap">
+
+    <!-- ══ LOGIN ══ -->
+    <div class="view active" id="view-login">
+      <div class="form-eyebrow">Bienvenido de vuelta</div>
+      <h1 class="form-title">Inicia <em>sesión</em></h1>
+      <p class="form-sub">Accede a tu panel para gestionar tu menú digital.</p>
+
+      <div class="auth-alert error" id="login-alert">
+        <span>⚠</span><span id="login-alert-msg"></span>
+      </div>
+
+      <button class="btn-google" onclick="loginWithGoogle()">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continuar con Google
+      </button>
+
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span class="or-text">o con tu email</span>
+        <div class="or-line"></div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+        <div class="field">
+          <label class="field-label" for="login-email">Correo electrónico</label>
+          <input class="field-input" type="email" id="login-email"
+                 placeholder="tu@restaurante.com" autocomplete="email" required>
+          <div class="field-error" id="login-email-err"><span>⚠</span> Ingresa un correo válido</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="login-password">Contraseña</label>
+          <div class="field-wrap">
+            <input class="field-input has-icon" type="password" id="login-password"
+                   placeholder="Tu contraseña" autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('login-password',this)" aria-label="Mostrar contraseña">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="login-pass-err"><span>⚠</span> Ingresa tu contraseña</div>
+        </div>
+        <div class="forgot-row">
+          <button type="button" class="form-link" onclick="showView('forgot')">¿Olvidaste tu contraseña?</button>
+        </div>
+        <button class="btn-submit" type="submit" id="login-btn">
+          <span class="btn-text">Iniciar sesión</span>
+          <div class="btn-loader"><div class="btn-spinner"></div></div>
+        </button>
+      </form>
+      <div class="form-footer">
+        ¿Aún no tienes cuenta? <button class="form-link" onclick="showView('registro')">Crear cuenta gratis</button>
+      </div>
+    </div>
+
+    <!-- ══ REGISTRO ══ -->
+    <div class="view" id="view-registro">
+      <div class="form-eyebrow">Empieza gratis</div>
+      <h1 class="form-title">Crea tu <em>cuenta</em></h1>
+      <p class="form-sub">Sin tarjeta de crédito. Tu menú listo en 5 minutos.</p>
+
+      <div class="auth-alert error" id="reg-alert">
+        <span>⚠</span><span id="reg-alert-msg"></span>
+      </div>
+
+      <button class="btn-google" onclick="loginWithGoogle()">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Registrarse con Google
+      </button>
+
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span class="or-text">o con tu email</span>
+        <div class="or-line"></div>
+      </div>
+
+      <form id="reg-form" onsubmit="handleRegister(event)" novalidate>
+        <div class="field">
+          <label class="field-label" for="reg-name">Nombre completo</label>
+          <input class="field-input" type="text" id="reg-name"
+                 placeholder="María García" autocomplete="name" required>
+          <div class="field-error" id="reg-name-err"><span>⚠</span> Ingresa tu nombre</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="reg-email">Correo electrónico</label>
+          <input class="field-input" type="email" id="reg-email"
+                 placeholder="maria@mirestaurante.com" autocomplete="email" required>
+          <div class="field-error" id="reg-email-err"><span>⚠</span> Ingresa un correo válido</div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="reg-password">Contraseña</label>
+          <div class="field-wrap">
+            <input class="field-input has-icon" type="password" id="reg-password"
+                   placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+                   oninput="checkStrength(this.value)" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('reg-password',this)" aria-label="Mostrar contraseña">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pwd-strength" id="pwd-strength">
+            <div class="strength-track"><div class="strength-fill" id="strength-fill"></div></div>
+            <span class="strength-lbl" id="strength-lbl"></span>
+          </div>
+          <div class="field-error" id="reg-pass-err"><span>⚠</span> Mínimo 8 caracteres</div>
+        </div>
+        <button class="btn-submit" type="submit" id="reg-btn">
+          <span class="btn-text">Crear cuenta gratis</span>
+          <div class="btn-loader"><div class="btn-spinner"></div></div>
+        </button>
+      </form>
+      <p class="terms-note">Al registrarte aceptas nuestros <a href="#">Términos de servicio</a> y <a href="#">Política de privacidad</a></p>
+      <div class="form-footer">
+        ¿Ya tienes cuenta? <button class="form-link" onclick="showView('login')">Iniciar sesión</button>
+      </div>
+    </div>
+
+    <!-- ══ FORGOT ══ -->
+    <div class="view" id="view-forgot">
+      <div class="form-eyebrow">Recuperar acceso</div>
+      <h1 class="form-title">¿Olvidaste tu <em>contraseña?</em></h1>
+      <p class="form-sub">Ingresa tu correo y te enviamos un link para restablecerla.</p>
+
+      <div class="auth-alert error"   id="forgot-alert"><span>⚠</span><span id="forgot-alert-msg"></span></div>
+      <div class="auth-alert success" id="forgot-ok"   ><span>✓</span><span>Link enviado. Revisa tu correo (y la carpeta de spam).</span></div>
+
+      <form id="forgot-form" onsubmit="handleForgot(event)" novalidate>
+        <div class="field">
+          <label class="field-label" for="forgot-email">Correo electrónico</label>
+          <input class="field-input" type="email" id="forgot-email"
+                 placeholder="tu@restaurante.com" autocomplete="email" required>
+          <div class="field-error" id="forgot-email-err"><span>⚠</span> Ingresa un correo válido</div>
+        </div>
+        <button class="btn-submit" type="submit" id="forgot-btn">
+          <span class="btn-text">Enviar link de recuperación</span>
+          <div class="btn-loader"><div class="btn-spinner"></div></div>
+        </button>
+      </form>
+      <div class="form-footer">
+        <button class="form-link" onclick="showView('login')">← Volver a iniciar sesión</button>
+      </div>
+    </div>
+
+    <!-- ══ RESET PASSWORD (viene del link de email) ══ -->
+    <div class="view" id="view-reset">
+      <div class="form-eyebrow">Nueva contraseña</div>
+      <h1 class="form-title">Elige una contraseña <em>segura</em></h1>
+      <p class="form-sub">Ingresa tu nueva contraseña. Después podrás iniciar sesión normalmente.</p>
+
+      <div class="auth-alert error" id="reset-alert"><span>⚠</span><span id="reset-alert-msg"></span></div>
+
+      <form id="reset-form" onsubmit="handleReset(event)" novalidate>
+        <div class="field">
+          <label class="field-label" for="reset-password">Nueva contraseña</label>
+          <div class="field-wrap">
+            <input class="field-input has-icon" type="password" id="reset-password"
+                   placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+                   oninput="checkStrength(this.value)" required>
+            <button type="button" class="toggle-pass" onclick="togglePass('reset-password',this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pwd-strength" id="pwd-strength">
+            <div class="strength-track"><div class="strength-fill" id="strength-fill"></div></div>
+            <span class="strength-lbl" id="strength-lbl"></span>
+          </div>
+        </div>
+        <button class="btn-submit" type="submit" id="reset-btn">
+          <span class="btn-text">Actualizar contraseña</span>
+          <div class="btn-loader"><div class="btn-spinner"></div></div>
+        </button>
+      </form>
+    </div>
+
+    <!-- ══ SUCCESS (post registro) ══ -->
+    <div class="view" id="view-success">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="form-eyebrow">¡Casi listo!</div>
+      <h1 class="form-title">Revisa tu <em>correo</em></h1>
+      <p class="form-sub" id="success-hint">Te enviamos un link de confirmación. Haz clic para activar tu cuenta.</p>
+      <button class="btn-submit" style="background:var(--forest);" onclick="showView('login')">
+        <span class="btn-text">Ir a iniciar sesión</span>
+      </button>
+      <div class="form-footer" style="margin-top:14px;">
+        ¿No recibiste nada? <button class="form-link" id="resend-btn" onclick="resendConfirmation()">Reenviar correo</button>
+      </div>
+    </div>
+
+  </div><!-- /form-wrap -->
+</div><!-- /side-form -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+'use strict';
+
+/* ── Navegación entre vistas ─────────────────────────────── */
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.auth-alert').forEach(a => a.classList.remove('show'));
+  const el = document.getElementById('view-' + name);
+  if (el) el.classList.add('active');
+}
+
+/* ── Helpers de UI ───────────────────────────────────────── */
+function setLoading(btnId, on) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.classList.toggle('loading', on);
+  btn.disabled = on;
+}
+
+function showErr(alertId, msgId, msg) {
+  const a = document.getElementById(alertId);
+  const m = document.getElementById(msgId);
+  if (a) a.classList.add('show');
+  if (m) m.textContent = msg;
+}
+
+function hideErr(alertId) {
+  document.getElementById(alertId)?.classList.remove('show');
+}
+
+function validateEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+}
+
+function togglePass(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.innerHTML = showing
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-10-8-10-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 10 8 10 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+}
+
+function checkStrength(pw) {
+  const wrap = document.getElementById('pwd-strength');
+  const fill = document.getElementById('strength-fill');
+  const lbl  = document.getElementById('strength-lbl');
+  if (!wrap) return;
+  if (!pw) { wrap.classList.remove('show'); return; }
+  wrap.classList.add('show');
+  let s = 0;
+  if (pw.length >= 8)  s++;
+  if (pw.length >= 12) s++;
+  if (/[A-Z]/.test(pw)) s++;
+  if (/[0-9]/.test(pw)) s++;
+  if (/[^A-Za-z0-9]/.test(pw)) s++;
+  const levels = [
+    { p:'20%', c:'#C0392B', t:'Muy débil' },
+    { p:'40%', c:'#E67E22', t:'Débil' },
+    { p:'60%', c:'#F1C40F', t:'Regular' },
+    { p:'80%', c:'#27AE60', t:'Buena' },
+    { p:'100%',c:'#1C4A2E', t:'Excelente' },
+  ];
+  const lv = levels[Math.min(s, 4)];
+  if (fill) { fill.style.width = lv.p; fill.style.background = lv.c; }
+  if (lbl)  { lbl.textContent = lv.t; lbl.style.color = lv.c; }
+}
+
+function noSupabase() {
+  // Modo demo: alerta amigable sin bloquear toda la UI
+  alert('⚠️ Supabase no está configurado.\n\nEdita js/supabase.js con tu URL y Anon Key.');
+}
+
+/* ── Login ───────────────────────────────────────────────── */
+async function handleLogin(e) {
+  e.preventDefault();
+  hideErr('login-alert');
+
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-password').value;
+  let valid = true;
+
+  if (!validateEmail(email)) {
+    document.getElementById('login-email-err').classList.add('show');
+    document.getElementById('login-email').classList.add('error');
+    valid = false;
+  } else {
+    document.getElementById('login-email-err').classList.remove('show');
+    document.getElementById('login-email').classList.remove('error');
+  }
+  if (!pass) {
+    document.getElementById('login-pass-err').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('login-pass-err').classList.remove('show');
+  }
+  if (!valid) return;
+
+  if (!isSupabaseConfigured()) return noSupabase();
+  setLoading('login-btn', true);
+
+  const { error } = await authSignIn(email, pass);
+  setLoading('login-btn', false);
+
+  if (error) {
+    const msg = error.message === 'Invalid login credentials'
+      ? 'Correo o contraseña incorrectos'
+      : error.message === 'Email not confirmed'
+      ? 'Confirma tu correo antes de iniciar sesión'
+      : error.message;
+    showErr('login-alert', 'login-alert-msg', msg);
+    return;
+  }
+
+  window.location.href = 'dashboard.html';
+}
+
+/* ── Registro ────────────────────────────────────────────── */
+async function handleRegister(e) {
+  e.preventDefault();
+  hideErr('reg-alert');
+
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-password').value;
+  let valid = true;
+
+  if (!name)           { document.getElementById('reg-name-err').classList.add('show'); valid = false; }
+  else                   document.getElementById('reg-name-err').classList.remove('show');
+  if (!validateEmail(email)) { document.getElementById('reg-email-err').classList.add('show'); valid = false; }
+  else                         document.getElementById('reg-email-err').classList.remove('show');
+  if (pass.length < 8)  { document.getElementById('reg-pass-err').classList.add('show'); valid = false; }
+  else                    document.getElementById('reg-pass-err').classList.remove('show');
+  if (!valid) return;
+
+  if (!isSupabaseConfigured()) return noSupabase();
+  setLoading('reg-btn', true);
+
+  const { error } = await authSignUp(email, pass, name);
+  setLoading('reg-btn', false);
+
+  if (error) {
+    const msg = error.message.includes('already registered')
+      ? 'Este correo ya tiene una cuenta. Intenta iniciar sesión.'
+      : error.message;
+    showErr('reg-alert', 'reg-alert-msg', msg);
+    return;
+  }
+
+  document.getElementById('success-hint').textContent =
+    `Enviamos un link a ${email}. Haz clic para activar tu cuenta.`;
+  showView('success');
+}
+
+/* ── Forgot ──────────────────────────────────────────────── */
+async function handleForgot(e) {
+  e.preventDefault();
+  hideErr('forgot-alert');
+  document.getElementById('forgot-ok')?.classList.remove('show');
+
+  const email = document.getElementById('forgot-email').value.trim();
+  if (!validateEmail(email)) {
+    document.getElementById('forgot-email-err').classList.add('show');
+    return;
+  }
+  document.getElementById('forgot-email-err').classList.remove('show');
+
+  if (!isSupabaseConfigured()) return noSupabase();
+  setLoading('forgot-btn', true);
+
+  const { error } = await authResetPassword(email);
+  setLoading('forgot-btn', false);
+
+  if (error) { showErr('forgot-alert', 'forgot-alert-msg', error.message); return; }
+  document.getElementById('forgot-ok').classList.add('show');
+}
+
+/* ── Reset password ──────────────────────────────────────── */
+async function handleReset(e) {
+  e.preventDefault();
+  hideErr('reset-alert');
+
+  const pass = document.getElementById('reset-password').value;
+  if (pass.length < 8) {
+    showErr('reset-alert', 'reset-alert-msg', 'La contraseña debe tener al menos 8 caracteres');
+    return;
+  }
+
+  if (!isSupabaseConfigured()) return noSupabase();
+  setLoading('reset-btn', true);
+
+  const { error } = await authUpdatePassword(pass);
+  setLoading('reset-btn', false);
+
+  if (error) { showErr('reset-alert', 'reset-alert-msg', error.message); return; }
+
+  // Éxito: redirigir al dashboard
+  window.location.href = 'dashboard.html';
+}
+
+/* ── Google OAuth ────────────────────────────────────────── */
+async function loginWithGoogle() {
+  if (!isSupabaseConfigured()) return noSupabase();
+  await authSignInGoogle();
+}
+
+/* ── Reenviar confirmación ───────────────────────────────── */
+async function resendConfirmation() {
+  const btn = document.getElementById('resend-btn');
+  const email = document.getElementById('reg-email')?.value;
+  if (!email || !supabase) return;
+  btn.textContent = 'Enviando…'; btn.disabled = true;
+  await supabase.auth.resend({ type: 'signup', email });
+  btn.textContent = '¡Enviado!';
+  setTimeout(() => { btn.textContent = 'Reenviar correo'; btn.disabled = false; }, 5000);
+}
+
+/* ── Detectar modo al cargar ─────────────────────────────── */
+(async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const mode   = params.get('mode');
+  const view   = params.get('view');
+
+  // Viene del link de reset de contraseña
+  if (mode === 'reset') {
+    showView('reset');
+    return;
+  }
+
+  // Vista específica por parámetro
+  if (view && ['login','registro','forgot'].includes(view)) {
+    showView(view);
+    return;
+  }
+
+  // Redirect si ya hay sesión activa
+  if (typeof redirectIfLoggedIn === 'function') {
+    await redirectIfLoggedIn('dashboard.html');
+  } else if (typeof supabase !== 'undefined' && supabase) {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) window.location.href = 'dashboard.html';
+  }
+})();
+</script>
+</body>
+</html>

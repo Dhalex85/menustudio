@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Digital — MenuStudio</title>
+<!-- OG dinámico (se actualiza en JS) -->
+<meta id="og-title"       property="og:title"       content="Menú Digital">
+<meta id="og-desc"        property="og:description"  content="">
+<meta id="og-url"         property="og:url"          content="">
+<meta id="og-type"        property="og:type"         content="website">
+<meta id="meta-desc"      name="description"         content="Menú digital del restaurante">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1.5' width='14' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='6.75' width='9.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='12' width='11.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Temas ─────────────────────────────────────────────── */
+:root {
+  --bg:#0F0C09;--bg2:#171410;--bg3:#1F1B17;
+  --text:#F2EDE4;--text2:rgba(242,237,228,.58);--text3:rgba(242,237,228,.32);
+  --accent:#C9A84C;--accent2:rgba(201,168,76,.12);--accent3:rgba(201,168,76,.28);
+  --border:rgba(242,237,228,.07);--border2:rgba(242,237,228,.14);
+  --font-display:'Playfair Display',serif;--font-body:'Epilogue',sans-serif;
+}
+.theme-dark  { --bg:#0F0C09;--bg2:#171410;--bg3:#1F1B17;--text:#F2EDE4;--text2:rgba(242,237,228,.58);--text3:rgba(242,237,228,.32);--border:rgba(242,237,228,.07);--border2:rgba(242,237,228,.14); }
+.theme-warm  { --bg:#FDF6EE;--bg2:#F5ECD9;--bg3:#EDE0C8;--text:#2C1810;--text2:rgba(44,24,16,.58);--text3:rgba(44,24,16,.35);--border:rgba(44,24,16,.08);--border2:rgba(44,24,16,.16); }
+.theme-fresh { --bg:#F0FBF4;--bg2:#E2F5E8;--bg3:#D0ECD8;--text:#0A3D2E;--text2:rgba(10,61,46,.58);--text3:rgba(10,61,46,.35);--border:rgba(10,61,46,.08);--border2:rgba(10,61,46,.16); }
+.theme-clean { --bg:#F7F7F5;--bg2:#EEEEEB;--bg3:#E4E4E0;--text:#1A1A1A;--text2:rgba(26,26,26,.58);--text3:rgba(26,26,26,.35);--border:rgba(26,26,26,.08);--border2:rgba(26,26,26,.16); }
+.theme-night { --bg:#1A1035;--bg2:#22183F;--bg3:#2A1E4A;--text:#E0E7FF;--text2:rgba(224,231,255,.58);--text3:rgba(224,231,255,.32);--border:rgba(224,231,255,.07);--border2:rgba(224,231,255,.14); }
+.theme-barro { --bg:#2C1A0E;--bg2:#38220F;--bg3:#422A14;--text:#F5E6D3;--text2:rgba(245,230,211,.58);--text3:rgba(245,230,211,.32);--border:rgba(245,230,211,.08);--border2:rgba(245,230,211,.16); }
+.theme-marino{ --bg:#061928;--bg2:#0A2438;--bg3:#0F3049;--text:#D6EDF8;--text2:rgba(214,237,248,.58);--text3:rgba(214,237,248,.32);--border:rgba(214,237,248,.07);--border2:rgba(214,237,248,.14); }
+.theme-cafe  { --bg:#F5F0E8;--bg2:#EDE4D5;--bg3:#E2D5C0;--text:#2D1F0E;--text2:rgba(45,31,14,.58);--text3:rgba(45,31,14,.35);--border:rgba(45,31,14,.08);--border2:rgba(45,31,14,.16); }
+
+/* ── Base ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);min-height:100dvh;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  transition:background .4s,color .4s;
+}
+/* Textura de grano */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.45;
+}
+img{max-width:100%;display:block}
+
+/* ── Loading / Error ───────────────────────────────────── */
+#loading{
+  display:flex;align-items:center;justify-content:center;
+  height:100vh;gap:14px;flex-direction:column;
+}
+.ld-spinner{
+  width:32px;height:32px;border:2px solid var(--text3);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+.ld-text{font-family:var(--font-display);font-size:16px;color:var(--text2);font-style:italic}
+
+#error-state{display:none;align-items:center;justify-content:center;height:100vh;padding:24px;text-align:center;}
+.err-icon{font-size:48px;margin-bottom:16px;opacity:.5}
+.err-title{font-family:var(--font-display);font-size:28px;margin-bottom:8px}
+.err-sub{font-size:14px;color:var(--text2);max-width:320px;margin:0 auto 24px;line-height:1.6}
+.err-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:100px;background:var(--accent);
+  color:#fff;font-size:14px;font-weight:500;text-decoration:none;
+  font-family:var(--font-body);border:none;cursor:pointer;
+  transition:opacity .2s;
+}
+.err-btn:hover{opacity:.85}
+
+/* ── Hero ──────────────────────────────────────────────── */
+.hero{position:relative;padding:64px 24px 28px;text-align:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,var(--accent2) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:linear-gradient(to bottom,black 0%,transparent 72%);
+  -webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 72%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+
+/* Logo */
+.logo-wrap{
+  width:88px;height:88px;margin:0 auto 20px;position:relative;
+  animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both;
+}
+.logo-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:.5px solid var(--accent3);
+}
+.logo-ring2{
+  position:absolute;inset:-10px;border-radius:50%;
+  border:.5px solid var(--border);
+}
+.logo-img{
+  width:88px;height:88px;border-radius:50%;
+  object-fit:cover;display:block;
+}
+.logo-initials{
+  width:88px;height:88px;border-radius:50%;
+  background:var(--accent2);border:.5px solid var(--accent3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:30px;color:var(--accent);
+  letter-spacing:-.01em;
+}
+
+/* Textos hero */
+.rest-name{
+  font-family:var(--font-display);
+  font-size:clamp(30px,6vw,46px);
+  font-weight:400;line-height:1.06;
+  margin-bottom:10px;
+  animation:fadeUp .8s .08s cubic-bezier(.22,1,.36,1) both;
+}
+.rest-tagline{
+  font-size:14px;color:var(--text2);
+  max-width:380px;margin:0 auto 14px;
+  line-height:1.6;
+  animation:fadeUp .8s .14s cubic-bezier(.22,1,.36,1) both;
+}
+.rest-meta{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;
+  font-size:11px;color:var(--text3);
+  letter-spacing:.08em;text-transform:uppercase;
+  animation:fadeUp .8s .18s cubic-bezier(.22,1,.36,1) both;
+}
+.rest-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--text3)}
+
+/* Divider decorativo */
+.hero-divider{
+  display:flex;align-items:center;gap:14px;margin-top:28px;
+  animation:fadeUp .8s .22s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-divider-line{flex:1;height:.5px;background:var(--border)}
+.hero-divider-ornament{
+  font-family:var(--font-display);font-size:11px;
+  color:var(--accent);letter-spacing:.16em;
+  text-transform:uppercase;font-style:italic;
+}
+
+/* Búsqueda */
+.search-wrap{
+  max-width:360px;margin:20px auto 0;position:relative;
+  animation:fadeUp .8s .26s cubic-bezier(.22,1,.36,1) both;
+}
+.search-input{
+  width:100%;padding:10px 16px 10px 40px;
+  background:var(--bg2);border:.5px solid var(--border2);
+  border-radius:100px;color:var(--text);font-family:var(--font-body);
+  font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent2)}
+.search-icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;pointer-events:none;opacity:.5;
+}
+.search-clear{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--text3);cursor:pointer;
+  font-size:16px;line-height:1;display:none;padding:2px;
+}
+
+/* ── Nav sticky ────────────────────────────────────────── */
+.nav-sticky{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:.5px solid var(--border);
+  transition:background .4s;
+}
+.nav-inner{
+  display:flex;overflow-x:auto;padding:0 20px;gap:2px;
+  scrollbar-width:none;
+  max-width:720px;margin:0 auto;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-tab{
+  padding:14px 16px;font-size:11px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);white-space:nowrap;cursor:pointer;
+  border:none;background:none;font-family:var(--font-body);
+  border-bottom:2px solid transparent;
+  transition:all .2s;position:relative;
+}
+.nav-tab:hover{color:var(--text2)}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── Contenido del menú ────────────────────────────────── */
+.menu-wrap{max-width:700px;margin:0 auto;padding:0 20px 140px}
+
+/* Resultado de búsqueda vacío */
+#no-results{
+  display:none;text-align:center;padding:56px 24px;
+  color:var(--text3);
+}
+#no-results .nr-icon{font-size:36px;margin-bottom:12px;opacity:.5}
+#no-results .nr-text{font-family:var(--font-display);font-size:18px;font-style:italic}
+#no-results .nr-sub{font-size:13px;margin-top:6px;color:var(--text3)}
+
+/* Sección de categoría */
+.menu-section{scroll-margin-top:60px;padding-top:68px}
+
+.section-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:28px;
+}
+.section-number{
+  font-family:var(--font-display);font-size:12px;font-style:italic;
+  color:var(--accent);letter-spacing:.06em;min-width:28px;flex-shrink:0;
+}
+.section-title{
+  font-family:var(--font-display);font-size:26px;font-weight:400;
+  line-height:1.15;white-space:nowrap;
+}
+.section-count{
+  font-size:10px;color:var(--text3);letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+.section-line{flex:1;height:.5px;background:var(--border)}
+
+/* Ítems */
+.menu-item{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:20px;padding:20px 0;border-bottom:.5px solid var(--border);
+  border-radius:8px;cursor:default;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .48s cubic-bezier(.22,1,.36,1),
+             transform .48s cubic-bezier(.22,1,.36,1),
+             background .18s,padding .18s,margin .18s;
+}
+.menu-item.visible{opacity:1;transform:translateY(0)}
+.menu-item:hover{
+  background:var(--accent2);
+  padding-left:12px;padding-right:12px;
+  margin-left:-12px;margin-right:-12px;
+}
+.menu-item:last-child{border-bottom:none}
+.menu-item.hidden-item{display:none}
+
+.item-info{flex:1;min-width:0}
+.item-name-row{
+  display:flex;align-items:baseline;gap:8px;
+  flex-wrap:wrap;margin-bottom:6px;
+}
+.item-name{
+  font-family:var(--font-display);font-size:19px;
+  font-weight:400;line-height:1.2;
+}
+.item-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);
+  border:.5px solid var(--accent3);padding:2px 8px;
+  border-radius:100px;white-space:nowrap;flex-shrink:0;
+}
+.item-desc{font-size:13px;color:var(--text2);line-height:1.58}
+
+.item-right{
+  display:flex;flex-direction:column;
+  align-items:flex-end;gap:8px;flex-shrink:0;
+}
+.item-price{
+  font-family:var(--font-display);font-size:19px;
+  font-weight:400;color:var(--accent);white-space:nowrap;
+}
+.item-price-sym{font-size:12px;vertical-align:super;opacity:.7;margin-right:1px}
+
+/* Búsqueda: resaltado */
+mark{background:var(--accent3);color:var(--text);border-radius:2px;padding:0 1px}
+
+/* ── Footer ────────────────────────────────────────────── */
+.menu-footer{
+  background:var(--bg2);border-top:.5px solid var(--border);
+  padding:52px 24px 60px;text-align:center;
+  transition:background .4s;
+}
+.footer-logo-text{
+  font-family:var(--font-display);font-size:26px;font-style:italic;
+  margin-bottom:14px;
+}
+.footer-hours{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--text3);
+  padding:9px 18px;border:.5px solid var(--border2);
+  border-radius:100px;margin-bottom:20px;
+}
+.hours-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.footer-address{
+  font-size:13px;color:var(--text3);
+  line-height:1.8;margin-bottom:26px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.social-row{
+  display:flex;justify-content:center;gap:10px;margin-bottom:32px;
+}
+.social-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:100px;
+  border:.5px solid var(--border2);
+  font-size:12px;font-weight:500;color:var(--text2);
+  text-decoration:none;font-family:var(--font-body);
+  transition:all .2s;
+}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent2)}
+.social-icon{font-size:14px}
+
+.footer-divider{width:40px;height:.5px;background:var(--border);margin:28px auto}
+.footer-brand{
+  font-size:11px;color:var(--text3);letter-spacing:.05em;
+}
+.footer-brand a{color:var(--accent);text-decoration:none}
+
+/* ── Botones flotantes ─────────────────────────────────── */
+.wa-float{
+  position:fixed;bottom:28px;right:24px;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;
+  padding:14px 22px;border-radius:100px;
+  font-size:14px;font-weight:500;text-decoration:none;
+  font-family:var(--font-body);
+  box-shadow:0 4px 28px rgba(37,211,102,.38);
+  animation:fadeUp .8s .55s cubic-bezier(.22,1,.36,1) both;
+  transition:transform .18s,box-shadow .18s;
+}
+.wa-float:hover{transform:scale(1.04);box-shadow:0 6px 32px rgba(37,211,102,.48)}
+.wa-float svg{flex-shrink:0}
+
+.fab-group{
+  position:fixed;bottom:28px;left:24px;z-index:200;
+  display:flex;flex-direction:column;gap:10px;align-items:center;
+  animation:fadeUp .8s .6s cubic-bezier(.22,1,.36,1) both;
+}
+.fab{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--bg2);border:.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:18px;
+  box-shadow:0 4px 20px rgba(0,0,0,.22);
+  transition:all .18s;border:none;color:var(--text);
+}
+.fab:hover{border-color:var(--accent);background:var(--accent2);transform:scale(1.06)}
+
+/* ── Animaciones ───────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media(max-width:520px){
+  .hero{padding:52px 16px 20px}
+  .menu-wrap{padding:0 16px 120px}
+  .menu-section{padding-top:52px}
+  .section-title{font-size:22px}
+  .item-name{font-size:17px}
+  .item-price{font-size:17px}
+  .wa-float{padding:12px 18px;font-size:13px}
+  .social-btn span:not(.social-icon){display:none}
+}
+@media(min-width:640px){
+  .item-name{font-size:21px}
+  .item-price{font-size:21px}
+  .menu-item{padding:24px 0}
+}
+</style>
+</head>
+<body id="menu-body" class="theme-dark">
+
+<!-- Loading -->
+<div id="loading">
+  <div class="ld-spinner"></div>
+  <span class="ld-text">Cargando menú…</span>
+</div>
+
+<!-- Error 404 -->
+<div id="error-state">
+  <div>
+    <div class="err-icon">🍽️</div>
+    <h1 class="err-title">Menú no encontrado</h1>
+    <p class="err-sub">Este restaurante no existe o aún no ha publicado su menú digital.</p>
+    <a href="index.html" class="err-btn">← Ir a MenuStudio</a>
+  </div>
+</div>
+
+<!-- Contenido principal -->
+<div id="app" style="display:none"></div>
+
+<!-- Toast -->
+<div id="toast" class="toast" style="
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1A1814;color:#F7F4EE;padding:12px 22px;border-radius:100px;
+  font-size:13px;font-weight:500;z-index:9999;transition:transform .28s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 8px 32px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;
+"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── Obtener slug ──────────────────────────────────────── */
+  // Soporta:  /menu/mi-restaurante  o  menu.html?slug=mi-restaurante
+  function getSlug() {
+    const parts  = window.location.pathname.split('/').filter(Boolean);
+    const params = new URLSearchParams(window.location.search);
+    // Primero query param, luego último segmento del path
+    const raw = params.get('slug') || parts[parts.length - 1] || '';
+    // Si el segmento es el propio archivo, ignorar
+    return raw === 'menu.html' ? '' : raw;
+  }
+
+  const slug = getSlug();
+  let restaurant = null;
+  let allItems   = [];   // {name, desc, catId, el} para búsqueda
+
+  /* ── Datos demo ────────────────────────────────────────── */
+  const DEMO = {
+    id: 0, name: 'Restaurante San Francisco',
+    tagline: 'Cocina tradicional mexicana con alma y sazón de siempre',
+    accent_color: '#C9A84C', theme: 'dark', plan: 'pro',
+    wa_number: '527771234567', facebook: 'restaurantesanfrancisco',
+    instagram: 'rest.sanfrancisco',
+    address: 'Calle Principal s/n, Xala, Axapusco, Edo. Méx.',
+    hours: 'Lun – Dom  ·  8:00 am – 9:00 pm',
+    logo_url: null,
+    menu_categories: [
+      { id:1, name:'Entradas', position:0, menu_items:[
+        { id:1, name:'Sopa de lima',          description:'Caldo yucateco con pollo, chile dulce y lima fresca', price:85, is_featured:true },
+        { id:2, name:'Guacamole con totopos', description:'Aguacate hass, jitomate, cebolla morada y chile serrano', price:90 },
+        { id:3, name:'Flautas doradas',       description:'Tres flautas de pollo con crema, queso cotija y salsa verde', price:105 },
+      ]},
+      { id:2, name:'Platos fuertes', position:1, menu_items:[
+        { id:4, name:'Mole poblano',         description:'Receta de la casa con más de 30 ingredientes, arroz y tortillas', price:185, is_featured:true },
+        { id:5, name:'Enchiladas verdes',    description:'Pollo deshebrado, salsa de tomatillo, crema y queso fresco', price:155 },
+        { id:6, name:'Chiles en nogada',     description:'Chile poblano relleno, nogada de nuez de castilla y granada', price:210 },
+        { id:7, name:'Camarones al mojo',    description:'Camarones jumbo salteados con ajo, mantequilla y limón de Colima', price:230, is_featured:true },
+      ]},
+      { id:3, name:'Del mar', position:2, menu_items:[
+        { id:8, name:'Filete a la veracruzana', description:'Filete de huachinango con salsa de jitomate, aceitunas y alcaparras', price:195, is_featured:true },
+        { id:9, name:'Ceviche clásico',          description:'Pescado blanco marinado en limón, con jitomate, cilantro y chile', price:130 },
+        { id:10, name:'Pulpo a las brasas',       description:'Pulpo tierno con aceite de oliva, pimentón y limón', price:245 },
+      ]},
+      { id:4, name:'Bebidas', position:3, menu_items:[
+        { id:11, name:'Agua de Jamaica',     description:'Natural, sin conservadores, endulzada con piloncillo', price:35 },
+        { id:12, name:'Horchata con nuez',   description:'Arroz, canela, vainilla y nuez de castilla', price:38 },
+        { id:13, name:'Café de olla',        description:'Café mexicano con canela y piloncillo, servido en barro', price:40 },
+        { id:14, name:'Margarita clásica',   description:'Tequila blanco, triple sec, limón fresco y sal de gusano', price:95, is_featured:true },
+      ]},
+    ]
+  };
+
+  /* ── Carga ─────────────────────────────────────────────── */
+  async function loadRestaurant() {
+    let loaded = false;
+
+    if (slug && typeof loadRestaurantBySlug === 'function') {
+      try {
+        const data = await loadRestaurantBySlug(slug);
+        if (data) { restaurant = data; loaded = true; }
+      } catch (e) { console.warn('[menu] Supabase error:', e.message); }
+    }
+
+    if (!loaded) {
+      // Sin slug → demo. Slug que no existe → 404
+      if (slug) { showError(); return; }
+      restaurant = DEMO;
+    }
+
+    if (restaurant?.id && typeof trackPageview === 'function') {
+      trackPageview(restaurant.id);
+    }
+
+    applyTheme();
+    updateMeta();
+    render();
+  }
+
+  /* ── Tema y acento ─────────────────────────────────────── */
+  function applyTheme() {
+    const r = restaurant;
+    document.getElementById('menu-body').className = 'theme-' + (r.theme || 'dark');
+    const accent = r.accent_color || '#C9A84C';
+    document.documentElement.style.setProperty('--accent',  accent);
+    document.documentElement.style.setProperty('--accent2', accent + '1F');
+    document.documentElement.style.setProperty('--accent3', accent + '40');
+  }
+
+  /* ── Meta SEO / OG dinámico ────────────────────────────── */
+  function updateMeta() {
+    const r = restaurant;
+    const title = r.name + ' — Menú Digital';
+    document.title = title;
+    setMeta('og-title',  title);
+    setMeta('og-desc',   r.tagline || 'Menú digital creado con MenuStudio');
+    setMeta('og-url',    window.location.href);
+    setMeta('meta-desc', (r.tagline || '') + ' · ' + (r.address || ''));
+  }
+  function setMeta(id, val) {
+    const el = document.getElementById(id);
+    if (el) { el.content = val; el.setAttribute('content', val); }
+  }
+
+  /* ── Render principal ──────────────────────────────────── */
+  function render() {
+    const r = restaurant;
+    document.getElementById('loading').style.display = 'none';
+    const app = document.getElementById('app');
+    app.style.display = 'block';
+
+    const cats      = (r.menu_categories || []).sort((a, b) => a.position - b.position);
+    const hasLogo   = r.logo_url;
+    const initials  = r.name.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+    const hasSocial = r.facebook || r.instagram || r.wa_number;
+    const isProPlan = r.plan === 'pro';
+
+    app.innerHTML = `
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+          <div class="logo-wrap">
+            <div class="logo-ring"></div>
+            <div class="logo-ring2"></div>
+            ${hasLogo
+              ? `<img class="logo-img" src="${r.logo_url}" alt="${r.name}">`
+              : `<div class="logo-initials">${initials}</div>`}
+          </div>
+          <h1 class="rest-name">${r.name}</h1>
+          ${r.tagline ? `<p class="rest-tagline">${r.tagline}</p>` : ''}
+          <div class="rest-meta">
+            ${r.address ? `<span>📍 ${r.address.split(',')[0]}</span>` : ''}
+            ${r.address && r.hours ? `<div class="rest-meta-dot"></div>` : ''}
+            ${r.hours   ? `<span>🕐 ${r.hours}</span>` : ''}
+          </div>
+          <div class="hero-divider">
+            <div class="hero-divider-line"></div>
+            <span class="hero-divider-ornament">✦ Menú ✦</span>
+            <div class="hero-divider-line"></div>
+          </div>
+          <!-- Búsqueda -->
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="search-input" class="search-input" type="search"
+                   placeholder="Buscar platillo…" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nav de categorías -->
+      <nav class="nav-sticky" id="cat-nav">
+        <div class="nav-inner" id="nav-tabs">
+          ${cats.map((c, i) =>
+            `<button class="nav-tab${i === 0 ? ' active' : ''}"
+                data-cat="cat-${c.id}"
+                onclick="scrollToCat('cat-${c.id}')">
+              ${c.name}
+            </button>`
+          ).join('')}
+        </div>
+      </nav>
+
+      <!-- Menú -->
+      <main class="menu-wrap">
+        <div id="no-results">
+          <div class="nr-icon">🔍</div>
+          <div class="nr-text">Sin resultados</div>
+          <div class="nr-sub">Intenta con otro platillo o ingrediente</div>
+        </div>
+        ${cats.map((c, i) => `
+          <section class="menu-section" id="cat-${c.id}" data-cat-name="${c.name}">
+            <div class="section-header">
+              <span class="section-number">${String(i + 1).padStart(2, '0')}</span>
+              <h2 class="section-title">${c.name}</h2>
+              <span class="section-count">${(c.menu_items || []).length} platillos</span>
+              <div class="section-line"></div>
+            </div>
+            ${(c.menu_items || []).map(item => `
+              <article class="menu-item"
+                data-name="${(item.name || '').toLowerCase()}"
+                data-desc="${(item.description || '').toLowerCase()}">
+                <div class="item-info">
+                  <div class="item-name-row">
+                    <span class="item-name">${item.name}</span>
+                    ${item.is_featured ? `<span class="item-badge">⭐ Popular</span>` : ''}
+                  </div>
+                  ${item.description ? `<p class="item-desc">${item.description}</p>` : ''}
+                </div>
+                <div class="item-right">
+                  <div class="item-price">
+                    <span class="item-price-sym">$</span>${fmtNum(item.price)}
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </section>
+        `).join('')}
+      </main>
+
+      <!-- Footer -->
+      <footer class="menu-footer">
+        <div class="footer-logo-text">${r.name}</div>
+        ${r.hours ? `<div class="footer-hours"><div class="hours-dot"></div>${r.hours}</div>` : ''}
+        ${r.address ? `<p class="footer-address">📍 ${r.address}</p>` : ''}
+        ${hasSocial ? `
+          <div class="social-row">
+            ${r.facebook  ? `<a class="social-btn" href="https://facebook.com/${r.facebook}"  target="_blank" rel="noopener"><span class="social-icon">📘</span><span>Facebook</span></a>`  : ''}
+            ${r.instagram ? `<a class="social-btn" href="https://instagram.com/${r.instagram}" target="_blank" rel="noopener"><span class="social-icon">📸</span><span>Instagram</span></a>` : ''}
+            ${r.wa_number ? `<a class="social-btn" href="https://wa.me/${r.wa_number}"          target="_blank" rel="noopener"><span class="social-icon">💬</span><span>WhatsApp</span></a>` : ''}
+          </div>
+        ` : ''}
+        <div class="footer-divider"></div>
+        ${r.plan === 'free' ? `<div class="footer-brand">Menú creado con <a href="index.html">MenuStudio</a> ✦</div>` : ''}
+      </footer>
+
+      <!-- Botón WhatsApp flotante (solo Pro) -->
+      ${isProPlan && r.wa_number ? `
+        <a class="wa-float"
+           href="https://wa.me/${r.wa_number}?text=${encodeURIComponent('Hola, me gustaría hacer una reservación')}"
+           target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.526 5.845L.057 23.43a.5.5 0 0 0 .614.614l5.585-1.469A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 0 1-5.17-1.444l-.37-.22-3.815 1.003 1.003-3.815-.22-.37A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          Reservar mesa
+        </a>
+      ` : ''}
+
+      <!-- FABs izquierda -->
+      <div class="fab-group">
+        <button class="fab" onclick="shareMenu()" title="Compartir menú">📤</button>
+        <button class="fab" onclick="scrollToTop()" title="Ir arriba" id="fab-top" style="display:none">↑</button>
+      </div>
+    `;
+
+    initSearch();
+    initAnimations();
+    initNavObserver();
+    initScrollTop();
+  }
+
+  /* ── Formato de precio ─────────────────────────────────── */
+  function fmtNum(n) {
+    const v = parseFloat(n) || 0;
+    return v % 1 === 0 ? v.toLocaleString('es-MX') : v.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+  }
+
+  /* ── Búsqueda ──────────────────────────────────────────── */
+  function initSearch() {
+    const input   = document.getElementById('search-input');
+    const clearBtn = document.getElementById('search-clear');
+    if (!input) return;
+
+    // Índice de búsqueda
+    allItems = [];
+    document.querySelectorAll('.menu-item').forEach(el => {
+      allItems.push({
+        el,
+        name: el.dataset.name || '',
+        desc: el.dataset.desc || '',
+        section: el.closest('.menu-section'),
+      });
+    });
+
+    let timer;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => doSearch(input.value), 180);
+      clearBtn.style.display = input.value ? 'block' : 'none';
+    });
+  }
+
+  function doSearch(q) {
+    const query = q.trim().toLowerCase();
+    const noRes = document.getElementById('no-results');
+    const nav   = document.getElementById('cat-nav');
+
+    if (!query) {
+      allItems.forEach(({ el }) => {
+        el.classList.remove('hidden-item');
+        // restaurar texto original
+        el.querySelector('.item-name').textContent = el.dataset.nameOrig || el.querySelector('.item-name').textContent;
+        const descEl = el.querySelector('.item-desc');
+        if (descEl) descEl.textContent = el.dataset.descOrig || descEl.textContent;
+      });
+      document.querySelectorAll('.menu-section').forEach(s => s.style.display = '');
+      if (noRes) noRes.style.display = 'none';
+      if (nav)   nav.style.display = '';
+      return;
+    }
+
+    if (nav) nav.style.display = 'none';
+    let anyVisible = false;
+
+    allItems.forEach(({ el, name, desc, section }) => {
+      const match = name.includes(query) || desc.includes(query);
+      el.classList.toggle('hidden-item', !match);
+      if (match) {
+        anyVisible = true;
+        // Guardar original y resaltar
+        const nameEl = el.querySelector('.item-name');
+        const descEl = el.querySelector('.item-desc');
+        if (!el.dataset.nameOrig) el.dataset.nameOrig = nameEl.textContent;
+        if (descEl && !el.dataset.descOrig) el.dataset.descOrig = descEl.textContent;
+        nameEl.innerHTML = highlight(el.dataset.nameOrig, query);
+        if (descEl) descEl.innerHTML = highlight(el.dataset.descOrig, query);
+      }
+    });
+
+    // Ocultar secciones vacías
+    document.querySelectorAll('.menu-section').forEach(section => {
+      const visible = [...section.querySelectorAll('.menu-item')].some(el => !el.classList.contains('hidden-item'));
+      section.style.display = visible ? '' : 'none';
+    });
+
+    if (noRes) noRes.style.display = anyVisible ? 'none' : 'flex';
+  }
+
+  function highlight(text, q) {
+    if (!text || !q) return text;
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  }
+
+  window.clearSearch = function () {
+    const input = document.getElementById('search-input');
+    const clearBtn = document.getElementById('search-clear');
+    if (input) { input.value = ''; input.dispatchEvent(new Event('input')); }
+    if (clearBtn) clearBtn.style.display = 'none';
+  };
+
+  /* ── Animaciones de entrada ────────────────────────────── */
+  function initAnimations() {
+    const items = document.querySelectorAll('.menu-item');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const siblings = [...(entry.target.parentElement?.querySelectorAll('.menu-item') || [])];
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), Math.min(idx * 60, 320));
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    items.forEach(el => obs.observe(el));
+  }
+
+  /* ── Nav activo por scroll ─────────────────────────────── */
+  function initNavObserver() {
+    const sections = document.querySelectorAll('.menu-section');
+    const tabs     = document.querySelectorAll('.nav-tab');
+    if (!sections.length) return;
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = 'cat-' + entry.target.id.replace('cat-', '');
+        tabs.forEach(tab => {
+          const active = tab.dataset.cat === id;
+          tab.classList.toggle('active', active);
+          if (active) tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+
+    sections.forEach(s => obs.observe(s));
+  }
+
+  /* ── FAB scroll top ────────────────────────────────────── */
+  function initScrollTop() {
+    const fab = document.getElementById('fab-top');
+    if (!fab) return;
+    window.addEventListener('scroll', () => {
+      fab.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    }, { passive: true });
+  }
+
+  /* ── Scroll a categoría ────────────────────────────────── */
+  window.scrollToCat = function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = document.getElementById('cat-nav')?.offsetHeight || 56;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset - 8, behavior: 'smooth' });
+  };
+
+  window.scrollToTop = function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ── Compartir ─────────────────────────────────────────── */
+  window.shareMenu = function () {
+    const url   = window.location.href;
+    const title = restaurant?.name || 'Menú Digital';
+    if (navigator.share) {
+      navigator.share({ title, text: 'Mira el menú de ' + title, url });
+    } else {
+      navigator.clipboard?.writeText(url);
+      showToast('🔗 Link copiado');
+    }
+  };
+
+  /* ── Toast mínimo (sin depender de app.js) ─────────────── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.transform = 'translateX(-50%) translateY(0)';
+    setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(80px)'; }, 2800);
+  }
+
+  /* ── Error state ───────────────────────────────────────── */
+  function showError() {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('error-state').style.display = 'flex';
+  }
+
+  /* ── Arrancar ──────────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', loadRestaurant);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuStudio — Menús digitales que enamoran</title>
+<meta name="description" content="Crea el menú digital de tu restaurante en 5 minutos. Profesional, elegante, con QR. Gratis para empezar.">
+<meta property="og:title"       content="MenuStudio — Menús digitales que enamoran">
+<meta property="og:description" content="Crea el menú digital de tu restaurante en 5 minutos. Sin conocimientos técnicos.">
+<meta property="og:type"        content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1.5' width='14' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='6.75' width='9.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3Crect x='1' y='12' width='11.5' height='2.5' rx='1.2' fill='%231C4A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ══════════════════════════════════════════════════════════
+   NAV
+   ══════════════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 62px; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 48px;
+  background: rgba(247,244,238,.94);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(26,24,20,.06); }
+
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-mark {
+  width: 30px; height: 30px; background: var(--ink);
+  border-radius: 7px; display: flex; align-items: center; justify-content: center;
+}
+.nav-mark svg { width: 14px; height: 14px; fill: var(--cream); }
+.nav-name { font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.nav-name span { color: var(--forest); }
+
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  padding: 7px 14px; font-size: 13px; color: var(--ink3);
+  text-decoration: none; border-radius: 8px;
+  transition: all var(--t-base); font-weight: 400;
+}
+.nav-link:hover { color: var(--ink); background: var(--cream2); }
+
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.btn-nav-ghost {
+  padding: 8px 18px; font-size: 13px; color: var(--ink2);
+  border: 0.5px solid var(--border2); border-radius: var(--r-pill);
+  text-decoration: none; font-family: var(--font-body);
+  transition: background var(--t-base);
+}
+.btn-nav-ghost:hover { background: var(--cream2); }
+.btn-nav-solid {
+  padding: 8px 18px; font-size: 13px; font-weight: 500;
+  color: var(--cream); background: var(--ink);
+  border-radius: var(--r-pill); text-decoration: none;
+  font-family: var(--font-body); border: none; cursor: pointer;
+  transition: opacity var(--t-base);
+}
+.btn-nav-solid:hover { opacity: .82; }
+
+/* ══════════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100svh; display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 62px;
+}
+.hero-left {
+  padding: 80px 48px 80px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 0.5px solid var(--border);
+}
+.hero-right {
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 48px; position: relative; overflow: hidden;
+}
+.hero-right::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 30% 20%, rgba(28,74,46,.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 70% 80%, rgba(201,168,76,.08) 0%, transparent 60%);
+}
+.hero-right::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(242,237,228,.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(242,237,228,.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+}
+
+.eyebrow-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; background: var(--forest3);
+  border-radius: var(--r-pill); font-size: 11px; font-weight: 500;
+  color: var(--forest); margin-bottom: 28px; width: fit-content;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--forest2); animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.25;} }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 4.8vw, 66px);
+  font-weight: 400; line-height: 1.06;
+  letter-spacing: -.022em; color: var(--ink);
+  margin-bottom: 22px;
+  animation: up .85s .04s cubic-bezier(.22,1,.36,1) both;
+}
+.hero h1 em { font-style: italic; color: var(--forest); }
+
+.hero-sub {
+  font-size: 17px; color: var(--ink3); line-height: 1.72;
+  max-width: 430px; margin-bottom: 38px; font-weight: 300;
+  animation: up .85s .12s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-ctas {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: up .85s .18s cubic-bezier(.22,1,.36,1) both;
+}
+.btn-cta-primary {
+  padding: 15px 30px; font-size: 15px; font-weight: 500;
+  color: var(--cream); background: var(--ink); border-radius: var(--r-pill);
+  text-decoration: none; font-family: var(--font-body);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: opacity var(--t-base);
+}
+.btn-cta-primary:hover { opacity: .82; }
+.btn-cta-secondary {
+  padding: 15px 30px; font-size: 15px; color: var(--ink2);
+  background: transparent; border-radius: var(--r-pill);
+  text-decoration: none; font-family: var(--font-body);
+  border: 0.5px solid var(--border2); display: inline-block;
+  transition: background var(--t-base);
+}
+.btn-cta-secondary:hover { background: var(--cream2); }
+
+/* Proof */
+.hero-proof {
+  display: flex; align-items: center; gap: 14px;
+  animation: up .85s .24s cubic-bezier(.22,1,.36,1) both;
+}
+.av-stack { display: flex; }
+.av {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid var(--cream); margin-left: -9px;
+  background: var(--cream2); font-size: 10px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink3);
+}
+.av:first-child { margin-left: 0; }
+.proof-txt { font-size: 13px; color: var(--ink3); line-height: 1.5; }
+.proof-txt strong { color: var(--ink); font-weight: 500; }
+.stars-sm { display: flex; gap: 2px; margin-bottom: 2px; }
+.star-sm {
+  width: 10px; height: 10px; background: var(--gold3);
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+
+/* Hero phone */
+.hero-phone-wrap { position: relative; z-index: 1; }
+.hero-phone {
+  width: 230px; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.07);
+  animation: up .9s .28s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-badge {
+  position: absolute; bottom: -14px; right: -24px;
+  background: var(--cream); border-radius: 14px;
+  padding: 11px 14px; display: flex; align-items: center;
+  gap: 8px; box-shadow: 0 8px 32px rgba(0,0,0,.28);
+  animation: up .9s .4s cubic-bezier(.22,1,.36,1) both;
+}
+.hb-icon {
+  width: 30px; height: 30px; background: var(--forest3);
+  border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.hb-icon svg { width: 14px; height: 14px; fill: var(--forest); }
+.hb-txt { font-size: 11px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.hb-sub { font-size: 10px; color: var(--ink3); }
+
+/* ══════════════════════════════════════════════════════════
+   LOGOS STRIP
+   ══════════════════════════════════════════════════════════ */
+.logos-strip {
+  border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);
+  padding: 22px 64px; display: flex; align-items: center; gap: 40px;
+  overflow-x: auto; background: var(--cream2); scrollbar-width: none;
+}
+.logos-strip::-webkit-scrollbar { display: none; }
+.logos-lbl { font-size: 10px; color: var(--ink5); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.logos-row { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+.logo-nm { font-family: var(--font-display); font-size: 14px; color: var(--ink4); white-space: nowrap; font-style: italic; }
+
+/* ══════════════════════════════════════════════════════════
+   SECCIONES
+   ══════════════════════════════════════════════════════════ */
+.section { padding: 96px 64px; }
+.sec-inner { max-width: 1060px; margin: 0 auto; }
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); margin-bottom: 12px; }
+.sec-h {
+  font-family: var(--font-display); font-size: clamp(30px,3.5vw,48px);
+  font-weight: 400; line-height: 1.1; letter-spacing: -.022em;
+  color: var(--ink); margin-bottom: 52px;
+}
+.sec-h em { font-style: italic; }
+.sec-h.narrow { max-width: 500px; }
+.sec-h.center { text-align: center; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+/* ── Bento ───────────────────────────────────────────────── */
+.bento {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 2px; background: var(--border); border-radius: 20px; overflow: hidden;
+}
+.bc {
+  background: var(--cream); padding: 34px 30px;
+  transition: background var(--t-base);
+}
+.bc:hover { background: var(--cream2); }
+.bc.dark { background: var(--ink); color: var(--cream); grid-column: span 2; }
+.bc.dark:hover { background: #222017; }
+.bc-ico {
+  width: 42px; height: 42px; border-radius: 11px;
+  background: var(--cream2); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 18px; font-size: 20px;
+}
+.bc.dark .bc-ico { background: rgba(255,255,255,.08); }
+.bc-t {
+  font-family: var(--font-display); font-size: 19px;
+  font-weight: 400; margin-bottom: 8px; line-height: 1.2;
+}
+.bc.dark .bc-t { font-size: 24px; }
+.bc-d { font-size: 13px; color: var(--ink3); line-height: 1.65; }
+.bc.dark .bc-d { color: rgba(247,244,238,.5); }
+.bc-num {
+  font-family: var(--font-display); font-size: 64px;
+  color: rgba(247,244,238,.1); line-height: 1;
+  margin-top: 20px; font-style: italic;
+}
+
+/* ── Cómo funciona ───────────────────────────────────────── */
+.how-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  background: var(--cream2); border-radius: 20px; overflow: hidden;
+}
+.how-step { padding: 38px 34px; }
+.how-step:not(:last-child) { border-right: 0.5px solid var(--border); }
+.how-n {
+  font-family: var(--font-display); font-size: 52px;
+  color: var(--cream3); line-height: 1;
+  margin-bottom: 14px; font-style: italic;
+}
+.how-t { font-family: var(--font-display); font-size: 18px; margin-bottom: 8px; }
+.how-d { font-size: 13px; color: var(--ink3); line-height: 1.7; font-weight: 300; }
+
+/* ── Demo interactiva ────────────────────────────────────── */
+.demo-shell {
+  background: var(--ink); border-radius: 20px;
+  overflow: hidden; box-shadow: var(--shadow-lg);
+}
+.demo-titlebar {
+  background: rgba(255,255,255,.04); border-bottom: 0.5px solid rgba(255,255,255,.06);
+  padding: 13px 18px; display: flex; align-items: center; gap: 12px;
+}
+.demo-dots { display: flex; gap: 5px; }
+.demo-dot { width: 11px; height: 11px; border-radius: 50%; }
+.demo-pill {
+  flex: 1; background: rgba(255,255,255,.06); border-radius: 7px;
+  height: 26px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: rgba(247,244,238,.4); gap: 4px;
+}
+.demo-pill span { color: rgba(247,244,238,.75); }
+.demo-body {
+  display: grid; grid-template-columns: 290px 1fr; min-height: 460px;
+}
+.demo-controls {
+  padding: 26px; border-right: 0.5px solid rgba(255,255,255,.06);
+}
+.demo-ctrl-label {
+  font-size: 10px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(247,244,238,.3);
+  margin-bottom: 18px;
+}
+.d-lbl { font-size: 11px; color: rgba(247,244,238,.45); margin-bottom: 5px; display: block; }
+.d-in {
+  width: 100%; padding: 9px 12px; font-size: 13px;
+  font-family: var(--font-body); border: 0.5px solid rgba(247,244,238,.12);
+  border-radius: 9px; background: rgba(247,244,238,.05);
+  color: rgba(247,244,238,.9); outline: none; margin-bottom: 14px;
+  transition: border-color var(--t-base);
+}
+.d-in:focus { border-color: var(--forest2); }
+.d-color-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+.d-color-row input[type=color] {
+  width: 34px; height: 34px; padding: 2px;
+  border: 0.5px solid rgba(247,244,238,.12); border-radius: 8px;
+  cursor: pointer; background: none; flex-shrink: 0;
+}
+.d-themes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.d-theme-swatch {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 2px solid transparent; cursor: pointer;
+  transition: all var(--t-base); flex-shrink: 0;
+  position: relative;
+}
+.d-theme-swatch.active {
+  border-color: rgba(247,244,238,.9);
+  transform: scale(1.1);
+}
+.d-theme-swatch[title]::after {
+  content: attr(title);
+  position: absolute; bottom: -22px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px; color: rgba(247,244,238,.4);
+  white-space: nowrap; pointer-events: none;
+}
+
+.demo-preview {
+  display: flex; align-items: center; justify-content: center;
+  padding: 36px; background: rgba(255,255,255,.018);
+}
+.demo-phone-frame {
+  width: 196px; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  border: 0.5px solid rgba(255,255,255,.07);
+}
+.demo-url-bar {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 7px 12px;
+  background: rgba(255,255,255,.05); border-radius: 8px;
+  font-size: 11px; color: rgba(247,244,238,.35);
+}
+.demo-url-bar span { color: rgba(247,244,238,.7); }
+
+/* ── Precios ─────────────────────────────────────────────── */
+.price-toggle-wrap {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 44px;
+}
+.toggle-lbl { font-size: 14px; color: var(--ink3); }
+.ptoggle {
+  width: 44px; height: 24px; background: var(--cream3);
+  border-radius: var(--r-pill); position: relative; cursor: pointer;
+  transition: background var(--t-base); border: 0.5px solid var(--border2);
+}
+.ptoggle.on { background: var(--ink); border-color: transparent; }
+.ptoggle-thumb {
+  width: 18px; height: 18px; background: #fff;
+  border-radius: 50%; position: absolute; top: 2px; left: 2px;
+  transition: transform var(--t-base) var(--ease);
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+.ptoggle.on .ptoggle-thumb { transform: translateX(20px); }
+.save-badge {
+  padding: 4px 12px; background: var(--forest3);
+  border-radius: var(--r-pill); font-size: 11px;
+  font-weight: 500; color: var(--forest);
+}
+
+.price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 900px; }
+.pc {
+  background: var(--cream); border: 0.5px solid var(--border2);
+  border-radius: 18px; padding: 28px; position: relative;
+  transition: box-shadow var(--t-base), transform var(--t-base);
+}
+.pc:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.pc.featured { background: var(--ink); border-color: var(--ink); }
+.pc.featured:hover { box-shadow: 0 16px 48px rgba(26,24,20,.3); }
+.pc-badge {
+  position: absolute; top: -11px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--forest); color: var(--cream);
+  font-size: 10px; font-weight: 600;
+  padding: 4px 14px; border-radius: var(--r-pill);
+  white-space: nowrap; letter-spacing: .04em;
+}
+.pc-plan { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+.pc.featured .pc-plan { color: rgba(247,244,238,.4); }
+.pc-price {
+  font-family: var(--font-display); font-size: 50px;
+  font-weight: 400; color: var(--ink); line-height: 1;
+  margin-bottom: 3px;
+}
+.pc.featured .pc-price { color: var(--cream); }
+.pc-per { font-size: 12px; color: var(--ink3); margin-bottom: 18px; }
+.pc.featured .pc-per { color: rgba(247,244,238,.4); }
+.pc-desc {
+  font-size: 13px; color: var(--ink3); line-height: 1.55;
+  padding-bottom: 18px; border-bottom: 0.5px solid var(--border);
+  margin-bottom: 16px; font-weight: 300;
+}
+.pc.featured .pc-desc { color: rgba(247,244,238,.5); border-color: rgba(247,244,238,.08); }
+.pc-feat {
+  font-size: 13px; color: var(--ink2); padding: 4px 0;
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;
+}
+.pc.featured .pc-feat { color: rgba(247,244,238,.75); }
+.pc-check {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--forest3); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 8px; color: var(--forest);
+}
+.pc.featured .pc-check { background: rgba(255,255,255,.1); color: rgba(247,244,238,.8); }
+.pc-feat.muted { color: var(--ink5); }
+.pc.featured .pc-feat.muted { color: rgba(247,244,238,.25); }
+.pc-feat.muted .pc-check { background: transparent; color: var(--ink5); }
+.pc.featured .pc-feat.muted .pc-check { color: rgba(247,244,238,.2); }
+.pc-btn {
+  display: block; width: 100%; margin-top: 22px; padding: 13px;
+  border-radius: var(--r-pill); text-align: center;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  border: none; font-family: var(--font-body); text-decoration: none;
+  transition: all var(--t-base);
+}
+.pc-btn.light { background: var(--cream2); color: var(--ink); border: 0.5px solid var(--border2); }
+.pc-btn.light:hover { background: var(--cream3); }
+.pc-btn.dark  { background: var(--cream); color: var(--ink); }
+.pc-btn.dark:hover { opacity: .9; }
+
+/* ── Testimonios ─────────────────────────────────────────── */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.tc {
+  background: var(--cream); border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 26px;
+  transition: box-shadow var(--t-base);
+}
+.tc:hover { box-shadow: var(--shadow-md); }
+.tc-stars { display: flex; gap: 2px; margin-bottom: 12px; }
+.tc-star {
+  width: 11px; height: 11px; background: var(--gold3);
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.tc-txt {
+  font-family: var(--font-display); font-size: 14px;
+  color: var(--ink2); line-height: 1.65; margin-bottom: 18px; font-style: italic;
+}
+.tc-auth { display: flex; align-items: center; gap: 10px; }
+.tc-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--cream2); display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 600;
+  color: var(--ink3); flex-shrink: 0; border: 0.5px solid var(--border);
+}
+.tc-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.tc-role { font-size: 11px; color: var(--ink4); }
+
+/* ── FAQ ─────────────────────────────────────────────────── */
+.faq-list { max-width: 660px; margin: 0 auto; }
+.faq-item { border-bottom: 0.5px solid var(--border); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0; font-size: 15px; color: var(--ink);
+  cursor: pointer; background: none; border: none;
+  font-family: var(--font-body); text-align: left; gap: 16px;
+  transition: color var(--t-base);
+}
+.faq-q:hover { color: var(--forest); }
+.faq-ico {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--cream2); border: 0.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--ink3); flex-shrink: 0;
+  transition: all var(--t-base);
+}
+.faq-item.open .faq-ico {
+  background: var(--ink); color: var(--cream);
+  border-color: var(--ink); transform: rotate(45deg);
+}
+.faq-a {
+  font-size: 14px; color: var(--ink3); line-height: 1.75;
+  padding-bottom: 20px; display: none; font-weight: 300;
+}
+.faq-item.open .faq-a { display: block; animation: fadeIn .2s ease; }
+
+/* ── CTA final ───────────────────────────────────────────── */
+.cta-final {
+  background: var(--ink); margin: 0 64px 64px;
+  border-radius: 24px; padding: 80px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-final::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 110%, rgba(28,74,46,.32) 0%, transparent 70%);
+}
+.cta-final::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(242,237,228,.02) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(242,237,228,.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cta-final h2 {
+  font-family: var(--font-display); position: relative; z-index: 1;
+  font-size: clamp(34px, 4.5vw, 58px); font-weight: 400;
+  color: var(--cream); line-height: 1.08; letter-spacing: -.025em;
+  max-width: 560px; margin: 0 auto 14px;
+}
+.cta-final h2 em { font-style: italic; color: #7EC896; }
+.cta-final p {
+  font-size: 16px; color: rgba(247,244,238,.42);
+  margin-bottom: 34px; position: relative; z-index: 1;
+}
+.btn-cream {
+  display: inline-block; padding: 16px 34px;
+  background: var(--cream); color: var(--ink);
+  border-radius: var(--r-pill); font-size: 15px; font-weight: 500;
+  text-decoration: none; font-family: var(--font-body);
+  transition: opacity var(--t-base); position: relative; z-index: 1;
+}
+.btn-cream:hover { opacity: .9; }
+.cta-fine {
+  font-size: 12px; color: rgba(247,244,238,.22);
+  margin-top: 14px; position: relative; z-index: 1;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer {
+  padding: 40px 64px 32px;
+  border-top: 0.5px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 18px;
+}
+.f-brand { font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.f-brand span { color: var(--forest); }
+.f-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.f-links a { font-size: 13px; color: var(--ink4); text-decoration: none; transition: color var(--t-base); }
+.f-links a:hover { color: var(--ink); }
+.f-copy { font-size: 12px; color: var(--ink5); }
+
+/* ── Animaciones ─────────────────────────────────────────── */
+@keyframes up { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .section { padding: 72px 24px; }
+  .logos-strip { padding: 22px 24px; }
+  .cta-final { margin: 0 24px 40px; padding: 56px 32px; }
+  footer { padding: 36px 24px; }
+}
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 56px 24px 60px; }
+  .bento { grid-template-columns: 1fr; }
+  .bc.dark { grid-column: span 1; }
+  .how-grid { grid-template-columns: 1fr; }
+  .how-step:not(:last-child) { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .demo-body { grid-template-columns: 1fr; }
+  .demo-controls { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,.06); }
+  .price-grid { grid-template-columns: 1fr; max-width: 360px; }
+  .testi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .hero h1 { font-size: 38px; }
+  .hero-ctas { flex-direction: column; }
+  .btn-cta-primary, .btn-cta-secondary { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Nav ─────────────────────────────────────────────────── -->
+<nav id="main-nav">
+  <a class="nav-brand" href="index.html">
+    <div class="nav-mark">
+      <svg viewBox="0 0 16 16"><rect x="1" y="1.5" width="14" height="2.5" rx="1.2"/><rect x="1" y="6.75" width="9.5" height="2.5" rx="1.2"/><rect x="1" y="12" width="11.5" height="2.5" rx="1.2"/></svg>
+    </div>
+    <div class="nav-name">Menu<span>Studio</span></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#funciones">Funciones</a>
+    <a class="nav-link" href="#demo">Demo</a>
+    <a class="nav-link" href="#precios">Precios</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn-nav-ghost" href="auth.html">Iniciar sesión</a>
+    <a class="btn-nav-solid" href="auth.html?view=registro">Crear menú gratis</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow-chip">
+      <div class="eyebrow-dot"></div>
+      Más de 120 restaurantes en México
+    </div>
+    <h1>El menú digital que tu restaurante <em>merece</em></h1>
+    <p class="hero-sub">Profesional, elegante y listo en 5 minutos. Sin diseñadores, sin programadores, sin complicaciones.</p>
+    <div class="hero-ctas">
+      <a class="btn-cta-primary" href="auth.html?view=registro">
+        Crear mi menú gratis →
+      </a>
+      <a class="btn-cta-secondary" href="#demo">Ver demo en vivo</a>
+    </div>
+    <div class="hero-proof">
+      <div class="av-stack">
+        <div class="av">RG</div>
+        <div class="av">LC</div>
+        <div class="av">MR</div>
+        <div class="av">AP</div>
+      </div>
+      <div class="proof-txt">
+        <div class="stars-sm">
+          <div class="star-sm"></div><div class="star-sm"></div><div class="star-sm"></div>
+          <div class="star-sm"></div><div class="star-sm"></div>
+        </div>
+        <strong>4.9 / 5</strong> · más de 120 restaurantes activos
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-phone-wrap">
+      <div class="hero-phone" id="hero-phone"></div>
+      <div class="hero-badge">
+        <div class="hb-icon">
+          <svg viewBox="0 0 16 16"><path d="M2 2h12v12H2z" fill="none"/><rect x="3" y="3" width="4" height="4"/><rect x="9" y="3" width="4" height="4"/><rect x="3" y="9" width="4" height="4"/><rect x="9" y="9" width="1.5" height="1.5"/><rect x="11.5" y="9" width="1.5" height="1.5"/><rect x="9" y="11.5" width="4" height="1.5"/></svg>
+        </div>
+        <div>
+          <div class="hb-txt">QR incluido</div>
+          <div class="hb-sub">Descárgalo listo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Logos strip ──────────────────────────────────────────── -->
+<div class="logos-strip">
+  <span class="logos-lbl">Confían en nosotros</span>
+  <div class="logos-row">
+    <span class="logo-nm">Tacos El Güero</span>
+    <span class="logo-nm">Fonda La Abuela</span>
+    <span class="logo-nm">Mariscos El Puerto</span>
+    <span class="logo-nm">Rest. San Francisco</span>
+    <span class="logo-nm">El Fogón de Juan</span>
+    <span class="logo-nm">La Palapa Azul</span>
+    <span class="logo-nm">Café La Paloma</span>
+  </div>
+</div>
+
+<!-- ── Funciones ────────────────────────────────────────────── -->
+<section class="section reveal" id="funciones">
+  <div class="sec-inner">
+    <div class="eyebrow">Funciones</div>
+    <h2 class="sec-h narrow">Todo lo que tu menú<br><em>necesitaba</em></h2>
+    <div class="bento">
+      <div class="bc dark">
+        <div class="bc-ico">✦</div>
+        <div class="bc-t">8 temas elegantes listos para usar</div>
+        <div class="bc-d">Oscuro, cálido, fresco, moderno, marino, barro y más. Cada uno diseñado para que tu restaurante luzca diferente al resto.</div>
+        <div class="bc-num">8</div>
+      </div>
+      <div class="bc">
+        <div class="bc-ico">📱</div>
+        <div class="bc-t">100% responsivo</div>
+        <div class="bc-d">Se ve perfecto en cualquier celular. Tus clientes escanean el QR y ven el menú al instante, sin descargar nada.</div>
+      </div>
+      <div class="bc">
+        <div class="bc-ico">⚡</div>
+        <div class="bc-t">Actualiza en segundos</div>
+        <div class="bc-d">Cambia precios, agrega platillos o cambia el tema desde tu celular. Los cambios se publican al instante.</div>
+      </div>
+      <div class="bc">
+        <div class="bc-ico">🔲</div>
+        <div class="bc-t">QR descargable</div>
+        <div class="bc-d">Genera y descarga tu código QR listo para imprimir en servilletas, manteles o en la entrada del local.</div>
+      </div>
+      <div class="bc">
+        <div class="bc-ico">📊</div>
+        <div class="bc-t">Estadísticas de visitas</div>
+        <div class="bc-d">Sabe cuántos clientes ven tu menú cada día. Incluido en el plan Pro.</div>
+      </div>
+      <div class="bc">
+        <div class="bc-ico">💬</div>
+        <div class="bc-t">Botón WhatsApp</div>
+        <div class="bc-d">Permite reservaciones directas desde el menú. Tus clientes te escriben con un toque. (Plan Pro)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cómo funciona ─────────────────────────────────────────── -->
+<section class="section reveal" style="background:var(--cream2);padding-top:80px;padding-bottom:80px;">
+  <div class="sec-inner">
+    <div class="eyebrow">Cómo funciona</div>
+    <h2 class="sec-h narrow">Tu menú listo en <em>3 pasos</em></h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-n">01</div>
+        <div class="how-t">Crea tu cuenta gratis</div>
+        <div class="how-d">Regístrate con tu correo o con Google. No necesitas tarjeta de crédito. En menos de un minuto ya tienes acceso.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-n">02</div>
+        <div class="how-t">Arma tu menú</div>
+        <div class="how-d">Escribe el nombre de tu restaurante, agrega categorías y platillos con precios. Elige tu tema y color de acento.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-n">03</div>
+        <div class="how-t">Comparte y listo</div>
+        <div class="how-d">Descarga tu QR, ponlo en las mesas o comparte el link en Instagram. Tus clientes ya pueden ver tu menú.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Demo interactiva ──────────────────────────────────────── -->
+<section class="section reveal" id="demo">
+  <div class="sec-inner" style="max-width:960px;">
+    <div class="eyebrow">Demo en vivo</div>
+    <h2 class="sec-h narrow">Pruébalo ahora mismo, <em>sin registrarte</em></h2>
+    <div class="demo-shell">
+      <div class="demo-titlebar">
+        <div class="demo-dots">
+          <div class="demo-dot" style="background:#FF5F57;"></div>
+          <div class="demo-dot" style="background:#FEBC2E;"></div>
+          <div class="demo-dot" style="background:#28C840;"></div>
+        </div>
+        <div class="demo-pill">
+          menustudio.mx/<span id="demo-slug">tu-restaurante</span>
+        </div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-controls">
+          <div class="demo-ctrl-label">Editor en vivo</div>
+
+          <label class="d-lbl">Nombre del restaurante</label>
+          <input class="d-in" id="d-name" value="Mi Restaurante" oninput="renderDemo()">
+
+          <label class="d-lbl">Platillo destacado</label>
+          <input class="d-in" id="d-dish" value="Mole poblano" oninput="renderDemo()">
+
+          <label class="d-lbl">Precio</label>
+          <input class="d-in" id="d-price" value="185" type="number" oninput="renderDemo()" style="margin-bottom:14px;">
+
+          <label class="d-lbl">Color de acento</label>
+          <div class="d-color-row">
+            <input type="color" id="d-color" value="#C9A84C" oninput="onDemoColor()">
+            <input class="d-in" id="d-color-t" value="#C9A84C" maxlength="7" oninput="onDemoColorText(this.value)" style="margin:0;">
+          </div>
+
+          <label class="d-lbl">Tema</label>
+          <div class="d-themes">
+            <div class="d-theme-swatch active" data-t="dark"   title="Oscuro" style="background:#111;"></div>
+            <div class="d-theme-swatch"        data-t="warm"   title="Cálido" style="background:#FDF6EE;border-color:rgba(0,0,0,.2);"></div>
+            <div class="d-theme-swatch"        data-t="fresh"  title="Fresco" style="background:#F0FBF4;border-color:rgba(0,0,0,.2);"></div>
+            <div class="d-theme-swatch"        data-t="clean"  title="Limpio" style="background:#F7F7F5;border-color:rgba(0,0,0,.2);"></div>
+            <div class="d-theme-swatch"        data-t="night"  title="Noche"  style="background:#1A1035;"></div>
+            <div class="d-theme-swatch"        data-t="barro"  title="Barro"  style="background:#2C1A0E;"></div>
+            <div class="d-theme-swatch"        data-t="marino" title="Marino" style="background:#061928;"></div>
+            <div class="d-theme-swatch"        data-t="cafe"   title="Café"   style="background:#F5F0E8;border-color:rgba(0,0,0,.2);"></div>
+          </div>
+        </div>
+        <div class="demo-preview">
+          <div>
+            <div class="demo-phone-frame" id="demo-phone"></div>
+            <div class="demo-url-bar">
+              🌐 menustudio.mx/<span id="demo-slug2">tu-restaurante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="auth.html?view=registro" class="btn-cta-primary" style="font-size:14px;padding:13px 28px;">
+        Crear mi menú así de fácil →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Precios ───────────────────────────────────────────────── -->
+<section class="section reveal" id="precios" style="background:var(--cream2);">
+  <div class="sec-inner">
+    <div class="eyebrow">Precios</div>
+    <h2 class="sec-h narrow">Simple, claro, <em>sin sorpresas</em></h2>
+    <div class="price-toggle-wrap">
+      <span class="toggle-lbl">Mensual</span>
+      <div class="ptoggle" id="p-toggle" onclick="toggleBilling()">
+        <div class="ptoggle-thumb"></div>
+      </div>
+      <span class="toggle-lbl">Anual</span>
+      <span class="save-badge">2 meses gratis</span>
+    </div>
+    <div class="price-grid" style="grid-template-columns:repeat(2,1fr);max-width:620px;">
+      <!-- Gratis -->
+      <div class="pc">
+        <div class="pc-plan">Gratis</div>
+        <div class="pc-price">$0</div>
+        <div class="pc-per">Para siempre</div>
+        <div class="pc-desc">Para que lo pruebes y te convenzas sin arriesgar nada</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>1 menú digital</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Hasta 3 categorías · 10 platillos</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>2 temas disponibles</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Link compartible + QR básico</div>
+        <div class="pc-feat muted"><div class="pc-check">✗</div>Marca MenuStudio visible</div>
+        <div class="pc-feat muted"><div class="pc-check">✗</div>Sin logo ni redes sociales</div>
+        <a href="auth.html?view=registro" class="pc-btn light">Empezar gratis</a>
+      </div>
+      <!-- Pro -->
+      <div class="pc featured">
+        <div class="pc-badge">Todo incluido</div>
+        <div class="pc-plan">Pro</div>
+        <div class="pc-price" id="pa-pro">$99</div>
+        <div class="pc-per" id="pp-pro">/mes MXN</div>
+        <div class="pc-desc">Tu menú digital completo y profesional. Una decisión, sin complicaciones.</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Menú completo sin límites</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Todos los temas y color propio</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Tu logo + redes sociales</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>QR alta resolución para imprimir</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Subdominio propio · Sin marca</div>
+        <div class="pc-feat"><div class="pc-check">✓</div>Estadísticas de visitas</div>
+        <a href="auth.html?view=registro" class="pc-btn dark">Empezar ahora</a>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ink4);margin-top:18px;text-align:center;">
+      Menos de $3.50 al día · Sin permanencia · Cancela cuando quieras · SSL incluido
+    </p>
+  </div>
+</section>
+
+<!-- ── Testimonios ───────────────────────────────────────────── -->
+<section class="section reveal">
+  <div class="sec-inner">
+    <div class="eyebrow">Testimonios</div>
+    <h2 class="sec-h narrow">Lo que dicen los que <em>ya lo usan</em></h2>
+    <div class="testi-grid">
+      <div class="tc">
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <div class="tc-txt">"Lo puse un martes y el fin de semana ya tenía clientes que llegaron porque vieron el menú en Instagram. Se pagó solo."</div>
+        <div class="tc-auth"><div class="tc-av">RG</div><div><div class="tc-name">Roberto García</div><div class="tc-role">Tacos El Güero · CDMX</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <div class="tc-txt">"Antes imprimía menús cada semana cuando cambiaban los precios. Ahora lo actualizo en 2 minutos desde el celular."</div>
+        <div class="tc-auth"><div class="tc-av">LC</div><div><div class="tc-name">Laura Cisneros</div><div class="tc-role">Fonda La Abuela · Puebla</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <div class="tc-txt">"Mis clientes preguntan quién me hizo el menú. Se ve tan profesional que parece de cadena. Pago menos que un café al día."</div>
+        <div class="tc-auth"><div class="tc-av">MR</div><div><div class="tc-name">Miguel Reyes</div><div class="tc-role">Mariscos El Puerto · Veracruz</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────────────── -->
+<section class="section reveal" id="faq" style="background:var(--cream2);">
+  <div class="eyebrow" style="text-align:center;">Preguntas frecuentes</div>
+  <h2 class="sec-h center" style="margin:12px auto 48px;">Todo lo que <em>necesitas saber</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Necesito saber de computadoras o diseño?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Para nada. Si sabes usar WhatsApp, sabes usar MenuStudio. El editor es tan sencillo que cualquier persona puede tener su menú listo en minutos, sin ningún conocimiento técnico.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Cuánto tarda en estar listo mi menú?<span class="faq-ico">+</span></button>
+      <div class="faq-a">La mayoría lo tiene listo en menos de 10 minutos. Solo necesitas los nombres de tus platillos y precios — MenuStudio hace el resto automáticamente.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Puedo cancelar cuando quiera?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Sí, sin penalizaciones. Cancela en cualquier momento desde tu cuenta y tu menú seguirá activo hasta el final del periodo pagado.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Funciona en todos los celulares?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Sí. Tu menú se ve perfecto en iPhone, Android y cualquier dispositivo. No hay apps que descargar — se abre como cualquier página web.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Qué pasa con mi QR si actualizo el menú?<span class="faq-ico">+</span></button>
+      <div class="faq-a">El QR siempre apunta a la misma URL. Puedes cambiar tu menú cuantas veces quieras y el código QR que ya imprimiste sigue funcionando perfecto.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">¿Puedo usar mi propio dominio?<span class="faq-ico">+</span></button>
+      <div class="faq-a">En el plan Pro puedes conectar tu propio dominio para que el menú aparezca en menu.turestaurante.com o como tú prefieras.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA final ─────────────────────────────────────────────── -->
+<div class="cta-final reveal">
+  <h2>Tu restaurante merece un menú que <em>enamora</em></h2>
+  <p>Únete a más de 120 restaurantes. Gratis para empezar, sin tarjeta.</p>
+  <a href="auth.html?view=registro" class="btn-cream">Crear mi menú gratis →</a>
+  <div class="cta-fine">Sin tarjeta de crédito · Listo en 5 minutos · Cancela cuando quieras</div>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer>
+  <div class="f-brand">Menu<span>Studio</span></div>
+  <div class="f-links">
+    <a href="#funciones">Funciones</a>
+    <a href="#precios">Precios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#">Términos</a>
+    <a href="#">Privacidad</a>
+    <a href="admin.html" style="color:var(--ink5);">Admin</a>
+  </div>
+  <div class="f-copy">© 2025 MenuStudio · Hecho en México 🇲🇽</div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════
+   TEMAS
+   ════════════════════════════════════════════════════════ */
+const TH = {
+  dark:   { bg:'#0F0C09', bg2:'#171410', text:'#F2EDE4', muted:'rgba(242,237,228,.48)', div:'rgba(242,237,228,.07)', acc:'#C9A84C' },
+  warm:   { bg:'#FDF6EE', bg2:'#F5ECD9', text:'#2C1810', muted:'rgba(44,24,16,.45)',    div:'rgba(44,24,16,.07)',    acc:'#8B4513' },
+  fresh:  { bg:'#F0FBF4', bg2:'#E2F5E8', text:'#0A3D2E', muted:'rgba(10,61,46,.45)',    div:'rgba(10,61,46,.07)',    acc:'#1C4A2E' },
+  clean:  { bg:'#F7F7F5', bg2:'#EEEEEB', text:'#1A1A1A', muted:'rgba(26,26,26,.45)',    div:'rgba(26,26,26,.07)',    acc:'#1A1A1A' },
+  night:  { bg:'#1A1035', bg2:'#22183F', text:'#E0E7FF', muted:'rgba(224,231,255,.4)',  div:'rgba(224,231,255,.07)', acc:'#818CF8' },
+  barro:  { bg:'#2C1A0E', bg2:'#38220F', text:'#F5E6D3', muted:'rgba(245,230,211,.4)', div:'rgba(245,230,211,.08)', acc:'#E07B39' },
+  marino: { bg:'#061928', bg2:'#0A2438', text:'#D6EDF8', muted:'rgba(214,237,248,.4)', div:'rgba(214,237,248,.07)', acc:'#38BDF8' },
+  cafe:   { bg:'#F5F0E8', bg2:'#EDE4D5', text:'#2D1F0E', muted:'rgba(45,31,14,.45)',   div:'rgba(45,31,14,.07)',    acc:'#7B4F2E' },
+};
+
+let dTheme  = 'dark';
+let dAccent = '#C9A84C';
+let billAnnual = false;
+
+/* ── Phone builder ───────────────────────────────────────── */
+function buildPhone(container, name, dish, price, accent, t) {
+  const init = name.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+  container.innerHTML = `
+    <div style="background:${t.bg};font-family:'Epilogue',sans-serif;">
+      <div style="padding:20px 14px 14px;text-align:center;background:linear-gradient(180deg,${accent}1A 0%,transparent 100%);">
+        <div style="width:46px;height:46px;border-radius:50%;margin:0 auto 9px;background:${accent};display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;color:#fff;">${init}</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;color:${t.text};margin-bottom:2px;">${name}</div>
+        <div style="font-size:9px;color:${t.muted};">Cocina tradicional mexicana</div>
+      </div>
+      <div style="display:flex;background:${t.bg};border-top:0.5px solid ${t.div};border-bottom:0.5px solid ${t.div};padding:0 10px;">
+        <div style="font-size:8px;padding:8px 7px;color:${accent};text-transform:uppercase;letter-spacing:.08em;border-bottom:1.5px solid ${accent};">Entradas</div>
+        <div style="font-size:8px;padding:8px 7px;color:${t.muted};text-transform:uppercase;letter-spacing:.08em;">Fuertes</div>
+        <div style="font-size:8px;padding:8px 7px;color:${t.muted};text-transform:uppercase;letter-spacing:.08em;">Bebidas</div>
+      </div>
+      <div style="padding:11px 14px 18px;background:${t.bg};">
+        <div style="font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:${accent};padding-bottom:5px;margin-bottom:5px;border-bottom:0.5px solid ${t.div};">Entradas</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:0.5px solid ${t.div};">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:13px;color:${t.text};">${dish} <span style="font-size:8px;color:${accent};border:0.5px solid ${accent}44;padding:1px 4px;border-radius:8px;">⭐</span></div>
+            <div style="font-size:8px;color:${t.muted};margin-top:1px;">Hecho al momento</div>
+          </div>
+          <div style="font-size:12px;color:${accent};flex-shrink:0;margin-left:8px;">$${price}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:0.5px solid ${t.div};">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:13px;color:${t.text};">Guacamole</div>
+            <div style="font-size:8px;color:${t.muted};margin-top:1px;">Con totopos de maíz</div>
+          </div>
+          <div style="font-size:12px;color:${accent};flex-shrink:0;margin-left:8px;">$90</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:13px;color:${t.text};">Sopa del día</div>
+            <div style="font-size:8px;color:${t.muted};margin-top:1px;">Pregunta al mesero</div>
+          </div>
+          <div style="font-size:12px;color:${accent};flex-shrink:0;margin-left:8px;">$75</div>
+        </div>
+      </div>
+      <div style="padding:8px 14px;text-align:center;border-top:0.5px solid ${t.div};">
+        <div style="font-size:8px;color:${t.muted};font-family:'Playfair Display',serif;font-style:italic;">menustudio.mx/tu-restaurante</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ── Demo ────────────────────────────────────────────────── */
+function renderDemo() {
+  const name  = document.getElementById('d-name')?.value  || 'Mi Restaurante';
+  const dish  = document.getElementById('d-dish')?.value  || 'Platillo';
+  const price = document.getElementById('d-price')?.value || '0';
+  dAccent     = document.getElementById('d-color')?.value || '#C9A84C';
+
+  // Sync text input
+  const textInp = document.getElementById('d-color-t');
+  if (textInp) textInp.value = dAccent;
+
+  // Slug
+  const slug = name.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'tu-restaurante';
+
+  ['demo-slug','demo-slug2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = slug;
+  });
+
+  const t = TH[dTheme] || TH.dark;
+  const phoneEl = document.getElementById('demo-phone');
+  if (phoneEl) buildPhone(phoneEl, name, dish, price, dAccent, t);
+}
+
+function onDemoColor() {
+  dAccent = document.getElementById('d-color').value;
+  const t = document.getElementById('d-color-t');
+  if (t) t.value = dAccent;
+  renderDemo();
+}
+
+function onDemoColorText(v) {
+  if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v)) {
+    dAccent = v;
+    const c = document.getElementById('d-color');
+    if (c) c.value = v;
+    renderDemo();
+  }
+}
+
+/* ── Theme swatches ──────────────────────────────────────── */
+document.querySelectorAll('.d-theme-swatch').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.d-theme-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    dTheme = el.dataset.t;
+    renderDemo();
+  });
+});
+
+/* ── Billing toggle ──────────────────────────────────────── */
+function toggleBilling() {
+  billAnnual = !billAnnual;
+  document.getElementById('p-toggle').classList.toggle('on', billAnnual);
+  document.getElementById('pa-pro').textContent = billAnnual ? '$990' : '$99';
+  document.getElementById('pp-pro').textContent = billAnnual ? '/año MXN · 2 meses gratis' : '/mes MXN';
+}
+
+/* ── FAQ ─────────────────────────────────────────────────── */
+function faqToggle(btn) {
+  const item = btn.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+/* ── Scroll reveal ───────────────────────────────────────── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── Nav shadow on scroll ────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav')?.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+/* ── Init ────────────────────────────────────────────────── */
+buildPhone(document.getElementById('hero-phone'), 'Rest. San Francisco', 'Mole poblano', '185', '#C9A84C', TH.dark);
+renderDemo();
+</script>
+</body>
+</html>
